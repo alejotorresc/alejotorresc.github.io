@@ -1,0 +1,722 @@
+/* ═══════════════════════════════════════════════════════
+   TORRES CODEX
+   Loaded only by codex.html, after style.css.
+   Every value here comes from the scale the codex itself
+   documents. If a value appears that the codex does not
+   name, one of the two is wrong.
+   ═══════════════════════════════════════════════════════ */
+
+.cx {
+  /* Spacing scale — §09 White Space */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 16px;
+  --s-4: 24px;
+  --s-5: 40px;
+  --s-6: 64px;
+  --s-7: 96px;
+  --s-8: 160px;
+
+  /* Reading measure — §07 Layout System */
+  --measure: 680px;
+
+  /* Section frame */
+  --frame: 1080px;
+}
+
+/* ── Skip link — §16 Accessibility ── */
+
+.cx-skip {
+  position: absolute;
+  top: -100px;
+  left: var(--side);
+  z-index: 200;
+  padding: var(--s-2) var(--s-3);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 14px;
+  letter-spacing: var(--ls);
+  text-transform: uppercase;
+  border: 1px solid var(--fg);
+}
+
+.cx-skip:focus {
+  top: var(--side);
+}
+
+/* ── Focus visibility — §16 Accessibility ── */
+
+.cx a:focus-visible,
+.cx button:focus-visible,
+.cx-skip:focus-visible {
+  outline: 1px solid var(--fg);
+  outline-offset: 4px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   COVER — a title page, not a hero
+   ═══════════════════════════════════════════════════════ */
+
+.cx-cover {
+  padding: clamp(180px, 28vh, 320px) var(--side) clamp(96px, 14vh, 180px);
+  text-align: center;
+}
+
+.cx-cover__kicker {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: var(--s-4);
+}
+
+.cx-cover__title {
+  font-size: clamp(40px, 6vw, 76px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.cx-cover__subtitle {
+  font-size: clamp(17px, 1.5vw, 21px);
+  font-style: italic;
+  letter-spacing: var(--ls-tight);
+  margin-top: var(--s-4);
+}
+
+.cx-cover__edition {
+  display: block;
+  font-size: 14px;
+  letter-spacing: var(--ls);
+  text-transform: uppercase;
+  margin-top: var(--s-6);
+}
+
+/* ═══════════════════════════════════════════════════════
+   PREAMBLE — the foreword
+   ═══════════════════════════════════════════════════════ */
+
+.cx-preamble {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 var(--side) clamp(96px, 12vw, 160px);
+}
+
+.cx-preamble p {
+  font-size: clamp(19px, 1.6vw, 23px);
+  line-height: 1.6;
+  letter-spacing: var(--ls-tight);
+}
+
+.cx-preamble p + p { margin-top: 1.4em; }
+
+/* ═══════════════════════════════════════════════════════
+   CONTENTS
+   ═══════════════════════════════════════════════════════ */
+
+.cx-toc {
+  max-width: var(--frame);
+  margin: 0 auto;
+  padding: 0 var(--side) clamp(96px, 12vw, 160px);
+}
+
+.cx-toc__label {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 var(--s-4);
+}
+
+.cx-toc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 2;
+  column-gap: var(--s-6);
+}
+
+.cx-toc__list li {
+  break-inside: avoid;
+}
+
+.cx-toc__list a {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  padding: 10px 0;
+  border-top: 1px solid var(--faint);
+  transition: opacity 0.3s ease-out;
+}
+
+.cx-toc__list a:hover { opacity: 0.5; }
+
+.cx-toc__num {
+  font-size: 12px;
+  letter-spacing: var(--ls);
+  min-width: 24px;
+}
+
+.cx-toc__name {
+  font-size: 16px;
+  letter-spacing: var(--ls-tight);
+}
+
+/* ═══════════════════════════════════════════════════════
+   SECTIONS — number and title hold the margin,
+   text holds the measure
+   ═══════════════════════════════════════════════════════ */
+
+.cx-section {
+  max-width: var(--frame);
+  margin: 0 auto;
+  padding: 0 var(--side);
+  scroll-margin-top: 88px;
+}
+
+.cx-section__inner {
+  display: grid;
+  grid-template-columns: 200px minmax(0, var(--measure));
+  column-gap: clamp(40px, 6vw, 96px);
+  border-top: 1px solid var(--faint);
+  padding: clamp(56px, 7vw, 96px) 0 clamp(72px, 9vw, 128px);
+}
+
+.cx-section__head {
+  align-self: start;
+  position: sticky;
+  top: 88px;
+}
+
+.cx-section__num {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--s-2);
+}
+
+.cx-section__title {
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* ── Prose ── */
+
+.cx-prose p {
+  font-size: clamp(17px, 1.3vw, 19px);
+  line-height: 1.55;
+  letter-spacing: 0.005em;
+}
+
+.cx-prose p + p { margin-top: 1.4em; }
+
+.cx-prose em { font-style: italic; }
+
+/* ── Sub-label inside a section ── */
+
+.cx-h3 {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: var(--s-6) 0 var(--s-3);
+}
+
+.cx-prose > .cx-h3:first-child { margin-top: 0; }
+
+/* ═══════════════════════════════════════════════════════
+   NUMBERED PRINCIPLES — §02
+   ═══════════════════════════════════════════════════════ */
+
+.cx-principles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: principle;
+}
+
+.cx-principles li {
+  counter-increment: principle;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: var(--s-3);
+  padding: var(--s-3) 0;
+  border-top: 1px solid var(--faint);
+}
+
+.cx-principles li:first-child { border-top: none; padding-top: 0; }
+
+.cx-principles li::before {
+  content: counter(principle, decimal-leading-zero);
+  font-size: 12px;
+  letter-spacing: var(--ls);
+  padding-top: 4px;
+}
+
+.cx-principles strong {
+  display: block;
+  font-size: 17px;
+  letter-spacing: var(--ls-tight);
+  line-height: 1.35;
+}
+
+.cx-principles span {
+  display: block;
+  font-size: 15px;
+  font-style: italic;
+  letter-spacing: var(--ls-tight);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   SPECIFICATION ROWS — shared by several sections
+   ═══════════════════════════════════════════════════════ */
+
+.cx-spec {
+  margin-top: var(--s-6);
+}
+
+.cx-spec__caption {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--s-3);
+}
+
+.cx-spec__row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: var(--s-3);
+  padding: 10px 0;
+  border-top: 1px solid var(--faint);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.cx-spec__row:last-child { border-bottom: 1px solid var(--faint); }
+
+.cx-spec__key {
+  letter-spacing: var(--ls);
+  text-transform: uppercase;
+  font-size: 12px;
+  padding-top: 2px;
+}
+
+.cx-spec__val { letter-spacing: var(--ls-tight); }
+
+/* ═══════════════════════════════════════════════════════
+   TYPE SPECIMEN — §10
+   ═══════════════════════════════════════════════════════ */
+
+.cx-type__row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: var(--s-3);
+  align-items: baseline;
+  padding: var(--s-3) 0;
+  border-top: 1px solid var(--faint);
+}
+
+.cx-type__row:last-child { border-bottom: 1px solid var(--faint); }
+
+.cx-type__key {
+  font-size: 12px;
+  letter-spacing: var(--ls);
+  text-transform: uppercase;
+}
+
+.cx-type__sample { line-height: 1.2; min-width: 0; overflow-wrap: break-word; }
+
+.cx-type__sample--display { font-size: clamp(32px, 4vw, 56px); letter-spacing: -0.03em; }
+.cx-type__sample--title   { font-size: clamp(24px, 3vw, 38px); letter-spacing: -0.01em; }
+.cx-type__sample--reading { font-size: 18px; line-height: 1.55; letter-spacing: 0.005em; }
+.cx-type__sample--meta    { font-size: 14px; font-style: italic; letter-spacing: var(--ls-tight); }
+.cx-type__sample--label   { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ═══════════════════════════════════════════════════════
+   SPACING SCALE — §09
+   ═══════════════════════════════════════════════════════ */
+
+.cx-space__row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: var(--s-3);
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--faint);
+}
+
+.cx-space__row:last-child { border-bottom: 1px solid var(--faint); }
+
+.cx-space__key {
+  font-size: 12px;
+  letter-spacing: var(--ls);
+  text-transform: uppercase;
+}
+
+.cx-space__bar {
+  height: 14px;
+  background: var(--fg);
+}
+
+/* ═══════════════════════════════════════════════════════
+   GRID DIAGRAM — §08
+   ═══════════════════════════════════════════════════════ */
+
+.cx-grid-demo {
+  display: grid;
+  gap: var(--s-3);
+  margin-top: var(--s-3);
+}
+
+.cx-grid-demo__row {
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.cx-grid-demo__row--1 { grid-template-columns: 1fr; }
+.cx-grid-demo__row--2 { grid-template-columns: repeat(2, 1fr); }
+.cx-grid-demo__row--3 { grid-template-columns: repeat(3, 1fr); }
+.cx-grid-demo__row--4 { grid-template-columns: repeat(4, 1fr); }
+
+.cx-grid-demo__cell {
+  height: 40px;
+  border: 1px solid var(--faint);
+}
+
+/* ═══════════════════════════════════════════════════════
+   COLOR — §11
+   ═══════════════════════════════════════════════════════ */
+
+.cx-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(16px, 2vw, 24px);
+  margin-top: var(--s-3);
+}
+
+.cx-swatch__chip {
+  height: 72px;
+  border: 1px solid var(--faint);
+}
+
+.cx-swatch__name {
+  display: block;
+  font-size: 12px;
+  letter-spacing: var(--ls);
+  text-transform: uppercase;
+  margin-top: var(--s-2);
+}
+
+.cx-swatch__hex {
+  display: block;
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: var(--ls-tight);
+  margin-top: 1px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   MOTION DEMO — §12
+   ═══════════════════════════════════════════════════════ */
+
+.cx-motion-demo {
+  padding: var(--s-4) 0;
+  border-top: 1px solid var(--faint);
+  border-bottom: 1px solid var(--faint);
+  margin-top: var(--s-3);
+}
+
+.cx-motion-demo__link {
+  font-size: 14px;
+  letter-spacing: var(--ls);
+  text-transform: uppercase;
+  position: relative;
+  display: inline-block;
+}
+
+.cx-motion-demo__link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--fg);
+  transition: width 0.3s ease-out;
+}
+
+.cx-motion-demo__link:hover::after,
+.cx-motion-demo__link:focus-visible::after { width: 100%; }
+
+.cx-motion-demo__note {
+  display: block;
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: var(--ls-tight);
+  margin-top: var(--s-3);
+}
+
+/* ═══════════════════════════════════════════════════════
+   COMPONENT INVENTORY — §13
+   ═══════════════════════════════════════════════════════ */
+
+.cx-comp {
+  padding: var(--s-4) 0;
+  border-top: 1px solid var(--faint);
+}
+
+.cx-comp:last-child { border-bottom: 1px solid var(--faint); }
+
+.cx-comp__caption {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--s-3);
+}
+
+/* Label */
+.cx-ex-label {
+  font-size: 14px;
+  letter-spacing: var(--ls);
+  text-transform: uppercase;
+}
+
+/* Rule */
+.cx-ex-rule {
+  border: none;
+  border-top: 1px solid var(--faint);
+  margin: 0;
+}
+
+/* Meta row */
+.cx-ex-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cx-ex-meta__label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cx-ex-meta__value {
+  font-size: 14px;
+  font-style: italic;
+  letter-spacing: var(--ls-tight);
+}
+
+/* Caption stack */
+.cx-ex-stack__name {
+  display: block;
+  font-size: 14px;
+  letter-spacing: var(--ls);
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.cx-ex-stack__desc {
+  display: block;
+  font-size: 15px;
+  font-style: italic;
+  letter-spacing: var(--ls-tight);
+  margin-top: 2px;
+  line-height: 1.2;
+}
+
+.cx-ex-stack__year {
+  display: block;
+  font-size: 14px;
+  margin-top: 1px;
+  line-height: 1;
+}
+
+/* Text link */
+.cx-ex-link {
+  font-size: 14px;
+  letter-spacing: var(--ls);
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: opacity 0.3s ease-out;
+}
+
+.cx-ex-link:hover { opacity: 0.5; }
+
+/* Index row */
+.cx-ex-index {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-4);
+  padding: var(--s-3) 0;
+  border-top: 1px solid var(--faint);
+  border-bottom: 1px solid var(--faint);
+  transition: opacity 0.35s ease-out;
+}
+
+.cx-ex-index:hover { opacity: 0.5; }
+
+.cx-ex-index__name {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.cx-ex-index__meta {
+  font-size: 14px;
+  font-style: italic;
+  letter-spacing: var(--ls-tight);
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════════════════════
+   PLAIN RULED LIST — checklists, never-do — §17, §18
+   ═══════════════════════════════════════════════════════ */
+
+.cx-list {
+  list-style: none;
+  margin: var(--s-4) 0 0;
+  padding: 0;
+}
+
+.cx-list li {
+  padding: var(--s-3) 0;
+  border-top: 1px solid var(--faint);
+  font-size: 16px;
+  line-height: 1.45;
+  letter-spacing: var(--ls-tight);
+}
+
+.cx-list li:last-child { border-bottom: 1px solid var(--faint); }
+
+.cx-list strong {
+  font-weight: 400;
+  font-style: normal;
+}
+
+.cx-list em { font-style: italic; }
+
+/* ═══════════════════════════════════════════════════════
+   COLOPHON
+   ═══════════════════════════════════════════════════════ */
+
+.cx-colophon {
+  max-width: var(--frame);
+  margin: 0 auto;
+  padding: clamp(72px, 9vw, 128px) var(--side) clamp(96px, 12vw, 160px);
+  border-top: 1px solid var(--faint);
+  text-align: center;
+}
+
+.cx-colophon p {
+  font-size: 14px;
+  font-style: italic;
+  letter-spacing: var(--ls-tight);
+  line-height: 1.7;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.cx-colophon .cx-colophon__mark {
+  display: block;
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--s-3);
+}
+
+/* ═══════════════════════════════════════════════════════
+   MOTION IS OPTIONAL — §12, §16
+   ═══════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  .cx *,
+  .cx *::before,
+  .cx *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE — one breakpoint, same as the rest of the site
+   ═══════════════════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .cx-cover {
+    padding-top: clamp(140px, 24vh, 220px);
+  }
+
+  .cx-toc__list { columns: 1; }
+
+  .cx-section__inner {
+    grid-template-columns: 1fr;
+    row-gap: var(--s-5);
+    padding: 48px 0 64px;
+  }
+
+  .cx-section__head {
+    position: static;
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-3);
+  }
+
+  .cx-section__num { margin-bottom: 0; }
+  .cx-section__title { font-size: 22px; }
+
+  .cx-spec__row,
+  .cx-type__row,
+  .cx-space__row {
+    grid-template-columns: 120px 1fr;
+  }
+
+  .cx-swatches { grid-template-columns: repeat(2, 1fr); }
+
+  .cx-grid-demo__row--4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ═══════════════════════════════════════════════════════
+   PRINT — the codex should survive paper
+   ═══════════════════════════════════════════════════════ */
+
+@media print {
+  .nav,
+  .nav__overlay,
+  .cursor,
+  .cx-skip,
+  .footer { display: none !important; }
+
+  body {
+    opacity: 1 !important;
+    background: #fff;
+    color: #000;
+    cursor: auto;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .cx-section__head { position: static; }
+
+  .cx-section { break-inside: avoid-page; }
+
+  .cx-cover { padding-top: 30vh; }
+}

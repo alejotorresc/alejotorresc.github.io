@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TORRES Codex — Alejandro Torres</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="description" content="The TORRES Codex — how this practice thinks, designs, writes and builds. The standard every future decision is measured against.">
+  <meta property="og:title" content="TORRES Codex — Alejandro Torres">
+  <meta property="og:description" content="How this practice thinks, designs, writes and builds. The standard every future decision is measured against.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://alejotorresc.github.io/img/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css?v=83">
+  <link rel="stylesheet" href="css/codex.css?v=1">
+</head>
+<body>
+
+  <a class="cx-skip" href="#codex" data-en="Skip to content" data-es="Ir al contenido">Skip to content</a>
+
+  <nav class="nav nav--interior">
+    <a href="index.html" class="nav__logo">Alejandro Torres</a>
+    <ul class="nav__center">
+      <li><a href="trabajo.html" data-en="Work" data-es="Trabajo">Work</a></li>
+      <li><a href="pensamiento.html" data-en="Thinking" data-es="Pensamiento">Thinking</a></li>
+      <li><a href="sobre.html" data-en="About" data-es="Sobre mí">About</a></li>
+      <li><a href="archivo.html" data-en="Archive" data-es="Archivo">Archive</a></li>
+      <li><a href="contacto.html" data-en="Contact" data-es="Contacto">Contact</a></li>
+    </ul>
+    <div class="nav__right">
+      <button class="nav__toggle" data-lang-toggle>ES</button>
+      <button class="nav__toggle" data-theme-toggle>Dark</button>
+      <button class="nav__menu-btn" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="nav__overlay">
+    <div class="nav__overlay-top">
+      <a href="index.html" class="nav__overlay-logo">Alejandro Torres</a>
+      <button class="nav__overlay-close" aria-label="Close menu"></button>
+    </div>
+    <ul class="nav__overlay-links">
+      <li><a href="trabajo.html" data-en="Work" data-es="Trabajo">Work</a></li>
+      <li><a href="pensamiento.html" data-en="Thinking" data-es="Pensamiento">Thinking</a></li>
+      <li><a href="sobre.html" data-en="About" data-es="Sobre mí">About</a></li>
+      <li><a href="archivo.html" data-en="Archive" data-es="Archivo">Archive</a></li>
+      <li><a href="contacto.html" data-en="Contact" data-es="Contacto">Contact</a></li>
+    </ul>
+    <div class="nav__overlay-controls">
+      <button data-lang-toggle>ES</button>
+      <button data-theme-toggle>Dark</button>
+    </div>
+  </div>
+
+  <main class="cx" id="codex">
+
+    <!-- ═══════════ COVER ═══════════ -->
+
+    <header class="cx-cover" data-reveal>
+      <span class="cx-cover__kicker" data-en="Alejandro Torres — Guatemala City" data-es="Alejandro Torres — Ciudad de Guatemala">Alejandro Torres — Guatemala City</span>
+      <h1 class="cx-cover__title">TORRES Codex</h1>
+      <p class="cx-cover__subtitle" data-en="How this practice thinks, designs, writes and builds." data-es="Cómo piensa, diseña, escribe y construye esta práctica.">How this practice thinks, designs, writes and builds.</p>
+      <span class="cx-cover__edition" data-en="Edition 1 · 2026" data-es="Edición 1 · 2026">Edition 1 · 2026</span>
+    </header>
+
+    <!-- ═══════════ PREAMBLE ═══════════ -->
+
+    <section class="cx-preamble" data-reveal>
+      <div data-lang="en">
+        <p>This is not a style guide. A style guide describes surfaces. This codex records decisions, and the reasons behind them, so that every future page, project and sentence can be measured against something stable.</p>
+        <p>It is written to be used. When a choice feels uncertain, the answer should be here. When the answer is not here, the decision that resolves it is added — with its reason — so the codex grows the way the work grows: slowly, and on purpose.</p>
+        <p>The page you are reading is the first demonstration of its own rules. If something here feels arbitrary, that is a defect, and either the page or the rule must change.</p>
+      </div>
+      <div data-lang="es" style="display:none">
+        <p>Esto no es un manual de estilo. Un manual de estilo describe superficies. Este códice registra decisiones, y las razones detrás de ellas, para que cada página, proyecto y oración futura pueda medirse contra algo estable.</p>
+        <p>Está escrito para usarse. Cuando una decisión se sienta incierta, la respuesta debería estar aquí. Cuando no esté, la decisión que la resuelva se agrega — con su razón — para que el códice crezca como crece el trabajo: despacio, y a propósito.</p>
+        <p>La página que estás leyendo es la primera demostración de sus propias reglas. Si algo aquí se siente arbitrario, eso es un defecto, y debe cambiar la página o la regla.</p>
+      </div>
+    </section>
+
+    <!-- ═══════════ CONTENTS ═══════════ -->
+
+    <nav class="cx-toc" aria-label="Contents" data-reveal>
+      <h2 class="cx-toc__label" data-en="Contents" data-es="Índice">Contents</h2>
+      <ol class="cx-toc__list">
+        <li><a href="#philosophy"><span class="cx-toc__num">01</span><span class="cx-toc__name" data-en="Philosophy" data-es="Filosofía">Philosophy</span></a></li>
+        <li><a href="#principles"><span class="cx-toc__num">02</span><span class="cx-toc__name" data-en="Core Principles" data-es="Principios">Core Principles</span></a></li>
+        <li><a href="#editorial-language"><span class="cx-toc__num">03</span><span class="cx-toc__name" data-en="Editorial Language" data-es="Lenguaje editorial">Editorial Language</span></a></li>
+        <li><a href="#writing"><span class="cx-toc__num">04</span><span class="cx-toc__name" data-en="Writing" data-es="Escritura">Writing</span></a></li>
+        <li><a href="#design"><span class="cx-toc__num">05</span><span class="cx-toc__name" data-en="Design" data-es="Diseño">Design</span></a></li>
+        <li><a href="#interaction"><span class="cx-toc__num">06</span><span class="cx-toc__name" data-en="Interaction" data-es="Interacción">Interaction</span></a></li>
+        <li><a href="#layout"><span class="cx-toc__num">07</span><span class="cx-toc__name" data-en="Layout System" data-es="Sistema de composición">Layout System</span></a></li>
+        <li><a href="#grid"><span class="cx-toc__num">08</span><span class="cx-toc__name" data-en="Grid" data-es="Retícula">Grid</span></a></li>
+        <li><a href="#white-space"><span class="cx-toc__num">09</span><span class="cx-toc__name" data-en="White Space" data-es="Espacio en blanco">White Space</span></a></li>
+        <li><a href="#typography"><span class="cx-toc__num">10</span><span class="cx-toc__name" data-en="Typography" data-es="Tipografía">Typography</span></a></li>
+        <li><a href="#color"><span class="cx-toc__num">11</span><span class="cx-toc__name">Color</span></a></li>
+        <li><a href="#motion"><span class="cx-toc__num">12</span><span class="cx-toc__name" data-en="Motion" data-es="Movimiento">Motion</span></a></li>
+        <li><a href="#components"><span class="cx-toc__num">13</span><span class="cx-toc__name" data-en="Components" data-es="Componentes">Components</span></a></li>
+        <li><a href="#iconography"><span class="cx-toc__num">14</span><span class="cx-toc__name" data-en="Iconography" data-es="Iconografía">Iconography</span></a></li>
+        <li><a href="#photography"><span class="cx-toc__num">15</span><span class="cx-toc__name" data-en="Photography" data-es="Fotografía">Photography</span></a></li>
+        <li><a href="#accessibility"><span class="cx-toc__num">16</span><span class="cx-toc__name" data-en="Accessibility" data-es="Accesibilidad">Accessibility</span></a></li>
+        <li><a href="#quality"><span class="cx-toc__num">17</span><span class="cx-toc__name" data-en="Quality Standard" data-es="Estándar de calidad">Quality Standard</span></a></li>
+        <li><a href="#never"><span class="cx-toc__num">18</span><span class="cx-toc__name" data-en="Things We Never Do" data-es="Lo que nunca hacemos">Things We Never Do</span></a></li>
+      </ol>
+    </nav>
+
+    <!-- ═══════════ 01 PHILOSOPHY ═══════════ -->
+
+    <section class="cx-section" id="philosophy">
+      <div class="cx-section__inner">
+        <header class="cx-section__head" data-reveal>
+          <span class="cx-section__num">01</span>
+          <h2 class="cx-section__title" data-en="Philosophy" data-es="Filosofía">Philosophy</h2>
+        </header>
+        <div class="cx-section__body">
+          <div class="cx-prose" data-lang="en">
+            <p>We design the way an engineer solves a problem and the way a good host receives a guest: with method, and with care for the person in front of us. Neither half works alone. Method without empathy produces machines; empathy without method produces noise.</p>
+            <p>Utility comes before decoration. This is not austerity for its own sake — it is a matter of respect. Every person who arrives here is giving us minutes of their life. Decoration spends those minutes. Utility returns them.</p>
+            <p>Beauty is not applied at the end. It emerges from precision: from margins that repeat, from type that sits where the eye expects it, from words that say exactly what they mean. When everything is placed with intention, the result feels calm. That calm is the aesthetic.</p>
+            <p>Underneath all of it sits one conviction: great design makes hope visible. A well-made object is a small proof that things can be better than they are — that someone cared enough to get it right. That proof is what we are actually building.</p>
+          </div>
+          <div class="cx-prose" data-lang="es" style="display:none">
+            <p>Diseñamos como un ingeniero resuelve un problema y como un buen anfitrión recibe a un invitado: con método, y con cuidado por la persona que tenemos enfrente. Ninguna mitad funciona sola. El método sin empatía produce máquinas; la empatía sin método produce ruido.</p>
+            <p>La utilidad va antes que la decoración. No es austeridad por sí misma — es una cuestión de respeto. Cada persona que llega aquí nos está dando minutos de su vida. La decoración gasta esos minutos. La utilidad los devuelve.</p>
+            <p>La belleza no se aplica al final. Emerge de la precisión: de márgenes que se repiten, de tipografía que se asienta donde el ojo la espera, de palabras que dicen exactamente lo que significan. Cuando todo está colocado con intención, el resultado se siente sereno. Esa serenidad es la estética.</p>
+            <p>Debajo de todo hay una convicción: el gran diseño hace visible la esperanza. Un objeto bien hecho es una pequeña prueba de que las cosas pueden ser mejores de lo que son — de que alguien se preocupó lo suficiente para hacerlo bien. Esa prueba es lo que en realidad estamos construyendo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 02 CORE PRINCIPLES ═══════════ -->
+
+    <section class="cx-section" id="principles">
+      <div class="cx-section__inner">
+        <header class="cx-section__head" data-reveal>
+          <span class="cx-section__num">02</span>
+          <h2 class="cx-section__title" data-en="Core Principles" data-es="Principios">Core Principles</h2>
+        </header>
+        <div class="cx-section__body">
+          <div class="cx-prose" data-lang="en">
+            <p>Twelve commitments. Every decision on this site can be traced back to at least one of them; any decision that cannot is a candidate for removal.</p>
+            <ol class="cx-principles">
+              <li><div><strong>Utility over decoration.</strong> <span>If removing it changes nothing, remove it.</span></div></li>
+              <li><div><strong>Beauty emerges from precision.</strong> <span>We do not add beauty. We remove imprecision until it appears.</span></div></li>
+              <li><div><strong>Every element justifies its existence.</strong> <span>It looks nice is not a justification.</span></div></li>
+              <li><div><strong>Consistency builds trust.</strong> <span>A rule kept a hundred times is worth more than a hundred good surprises.</span></div></li>
+              <li><div><strong>Sophistication is quiet.</strong> <span>Refinement never announces itself. It is noticed later, as a feeling.</span></div></li>
+              <li><div><strong>Clarity is respect.</strong> <span>Confusion makes the reader pay for work we did not do.</span></div></li>
+              <li><div><strong>Motion communicates state.</strong> <span>If it does not inform, it does not move.</span></div></li>
+              <li><div><strong>White space is structure.</strong> <span>Emptiness is placed, never left over.</span></div></li>
+              <li><div><strong>Typography creates rhythm.</strong> <span>The text is the interface. Everything else assists it.</span></div></li>
+              <li><div><strong>Details build confidence.</strong> <span>People sense care before they can name it.</span></div></li>
+              <li><div><strong>Solve like an engineer, connect like a person.</strong> <span>Rigor and empathy are one discipline, not two.</span></div></li>
+              <li><div><strong>Make hope visible.</strong> <span>Show, in every detail, that things can always be better.</span></div></li>
+            </ol>
+          </div>
+          <div class="cx-prose" data-lang="es" style="display:none">
+            <p>Doce compromisos. Cada decisión en este sitio puede rastrearse hasta al menos uno de ellos; cualquier decisión que no pueda es candidata a eliminarse.</p>
+            <ol class="cx-principles">
+              <li><div><strong>Utilidad sobre decoración.</strong> <span>Si quitarlo no cambia nada, se quita.</span></div></li>
+              <li><div><strong>La belleza emerge de la precisión.</strong> <span>No agregamos belleza. Quitamos imprecisión hasta que aparece.</span></div></li>
+              <li><div><strong>Cada elemento justifica su existencia.</strong> <span>Se ve bonito no es una justificación.</span></div></li>
+              <li><div><strong>La consistencia construye confianza.</strong> <span>Una regla cumplida cien veces vale más que cien buenas sorpresas.</span></div></li>
+              <li><div><strong>La sofisticación es silenciosa.</strong> <span>El refinamiento nunca se anuncia. Se nota después, como una sensación.</span></div></li>
+              <li><div><strong>La claridad es respeto.</strong> <span>La confusión le cobra al lector el trabajo que no hicimos.</span></div></li>
+              <li><div><strong>El movimiento comunica estado.</strong> <span>Si no informa, no se mueve.</span></div></li>
+              <li><div><strong>El espacio en blanco es estructura.</strong> <span>El vacío se coloca, nunca sobra.</span></div></li>
+              <li><div><strong>La tipografía crea ritmo.</strong> <span>El texto es la interfaz. Todo lo demás lo asiste.</span></div></li>
+              <li><div><strong>Los detalles construyen seguridad.</strong> <span>La gente percibe el cuidado antes de poder nombrarlo.</span></div></li>
+              <li><div><strong>Resolver como ingeniero, conectar como persona.</strong> <span>El rigor y la empatía son una sola disciplina, no dos.</span></div></li>
+              <li><div><strong>Hacer visible la esperanza.</strong> <span>Mostrar, en cada detalle, que las cosas siempre pueden ser mejores.</span></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 03 EDITORIAL LANGUAGE ═══════════ -->
+
+    <section class="cx-section" id="editorial-language">
+      <div class="cx-section__inner">
+        <header class="cx-section__head" data-reveal>
+          <span class="cx-section__num">03</span>
+          <h2 class="cx-section__title" data-en="Editorial Language" data-es="Lenguaje editorial">Editorial Language</h2>
+        </header>
+        <div class="cx-section__body">
+          <div class="cx-prose" data-lang="en">
+            <p>This site speaks like a publication, not a platform. Pages are edited, not filled. Something appears because an editor decided it deserved the space — never because a template had a slot.</p>
+            <p>Headlines are statements of fact, not slogans. Captions carry information — name, discipline, year — because a caption that says nothing is decoration in text form. Labels are short, uppercase, and identical wherever they recur, so the reader learns them once and never thinks about them again.</p>
+            <p>We prefer the specific to the general. Brand strategy for a regenerative-agriculture company says more than innovative solutions, and it costs the reader less to believe.</p>
+            <p>Everything exists in English and Spanish as equals. Translation is part of the writing, not a step after it. If a sentence only works in one language, it is not finished.</p>
+          </div>
+          <div class="cx-prose" data-lang="es" style="display:none">
+            <p>Este sitio habla como una publicación, no como una plataforma. Las páginas se editan, no se llenan. Algo aparece porque un editor decidió que merecía el espacio — nunca porque una plantilla tenía un hueco.</p>
+            <p>Los titulares son afirmaciones de hecho, no eslóganes. Los pies de foto llevan información — nombre, disciplina, año — porque un pie que no dice nada es decoración en forma de texto. Las etiquetas son cortas, en mayúsculas, e idénticas donde reaparecen, para que el lector las aprenda una vez y no vuelva a pensar en ellas.</p>
+            <p>Preferimos lo específico a lo general. Estrategia de marca para una empresa de agricultura regenerativa dice más que soluciones innovadoras, y al lector le cuesta menos creerlo.</p>
+            <p>Todo existe en inglés y en español como iguales. La traducción es parte de la escritura, no un paso posterior. Si una oración solo funciona en un idioma, no está terminada.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 04 WRITING ═══════════ -->
+
+    <section class="cx-section" id="writing">
+      <div class="cx-section__inner">
+        <header class="cx-section__head" data-reveal>
+          <span class="cx-section__num">04</span>
+          <h2 class="cx-section__title" data-en="Writing" data-es="Escritura">Writing</h2>
+        </header>
+        <div class="cx-section__body">
+          <div class="cx-prose" data-lang="en">
+            <p>Write to be understood on the first reading.</p>
+            <p>Short sentences. Plain words. Active voice. One idea per sentence, one subject per paragraph. If a sentence needs to be read twice, it is rewritten — not defended.</p>
+            <p>No buzzwords, no marketing, no borrowed intellect. If a phrase would sound at home in a pitch deck, it does not sound at home here. If a word exists only to impress, it is replaced with the word we would use out loud.</p>
+            <p>The tone should feel intelligent because it is clear, not because it is complicated. Complicated words hide unfinished thinking. Clear words expose it — and exposure is how thinking gets finished.</p>
+            <p>Everything is read aloud before it ships. The ear catches what the eye forgives.</p>
+          </div>
+          <div class="cx-prose" data-lang="es" style="display:none">
+            <p>Escribimos para que se entienda a la primera lectura.</p>
+            <p>Oraciones cortas. Palabras simples. Voz activa. Una idea por oración, un tema por párrafo. Si una oración necesita leerse dos veces, se reescribe — no se defiende.</p>
+            <p>Sin palabras de moda, sin marketing, sin intelecto prestado. Si una frase sonaría natural en una presentación de ventas, no suena natural aquí. Si una palabra existe solo para impresionar, se reemplaza por la palabra que diríamos en voz alta.</p>
+            <p>El tono debe sentirse inteligente porque es claro, no porque es complicado. Las palabras complicadas esconden el pensamiento inacabado. Las palabras claras lo exponen — y exponerlo es la manera de terminarlo.</p>
+            <p>Todo se lee en voz alta antes de publicarse. El oído atrapa lo que el ojo perdona.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 05 DESIGN ═══════════ -->
+
+    <section class="cx-section" id="design">
+      <div class="cx-section__inner">
+        <header class="cx-section__head" data-reveal>
+          <span class="cx-section__num">05</span>
+          <h2 class="cx-section__title" data-en="Design" data-es="Diseño">Design</h2>
+        </header>
+        <div class="cx-section__body">
+          <div class="cx-prose" data-lang="en">
+            <p>Hierarchy comes from position, space and case — almost never from size. When something must dominate, we give it silence around it, not volume. A heading with 160 pixels of space above it outranks a heading twice its size.</p>
+            <p>One idea per view. A section makes a single point and then yields. If a layout is trying to say two things, it becomes two sections.</p>
+            <p>Restraint is the default state, not a style applied afterwards. The burden of proof is always on addition, never on removal. Before anything enters a page it must answer one question: what does the reader lose if this is absent? If the honest answer is nothing, it stays out.</p>
+            <p>Decisions are recorded. A choice that is not written down will be made differently next time, and the difference — however small — erodes the trust that consistency spent months building. This codex is where those decisions live.</p>
+          </div>
+          <div class="cx-prose" data-lang="es" style="display:none">
+            <p>La jerarquía viene de la posición, el espacio y las mayúsculas — casi nunca del tamaño. Cuando algo debe dominar, le damos silencio alrededor, no volumen. Un título con 160 píxeles de espacio encima pesa más que un título del doble de tamaño.</p>
+            <p>Una idea por vista. Una sección hace un solo punto y luego cede el paso. Si una composición intenta decir dos cosas, se convierte en dos secciones.</p>
+            <p>La contención es el estado por defecto, no un estilo aplicado después. La carga de la prueba siempre está en agregar, nunca en quitar. Antes de que algo entre a una página debe responder una pregunta: ¿qué pierde el lector si esto no está? Si la respuesta honesta es nada, se queda fuera.</p>
+            <p>Las decisiones se registran. Una decisión que no está escrita se tomará distinta la próxima vez, y la diferencia — por pequeña que sea — erosiona la confianza que la consistencia tardó meses en construir. Este códice es donde viven esas decisiones.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 06 INTERACTION ═══════════ -->
+
+    <section class="cx-section" id="interaction">
+      <div class="cx-section__inner">
+        <header class="cx-section__head" data-reveal>
+          <span class="cx-section__num">06</span>
+          <h2 class="cx-section__title" data-en="Interaction" data-es="Interacción">Interaction</h2>
+        </header>
+        <div class="cx-section__body">
+          <div class="cx-prose" data-lang="en">
+            <p>An interface should respond, not perform.</p>
+            <p>Every interactive element acknowledges the person using it: a link softens in opacity, an underline draws in, a target confirms that it is a target. Feedback is immediate — within a tenth of a second — because hesitation reads as failure.</p>
+            <p>Nothing moves unless the user caused it or needs to notice it. States are honest: a disabled control looks disabled, a current page says so, a loading state admits it is loading. A control never pretends.</p>
+            <p>The most sophisticated interaction is the one that goes unnoticed. The reader forms an intention, acts, and is never made aware of the machinery in between. If they remember the interaction, it interrupted them.</p>
+          </div>
+          <div class="cx-prose" data-lang="es" style="display:none">
+            <p>Una interfaz debe responder, no actuar.</p>
+            <p>Cada elemento interactivo reconoce a la persona que lo usa: un enlace suaviza su opacidad, un subrayado se dibuja, un objetivo confirma que es un objetivo. La respuesta es inmediata — dentro de una décima de segundo — porque la duda se lee como falla.</p>
+            <p>Nada se mueve a menos que el usuario lo haya causado o necesite notarlo. Los estados son honestos: un control deshabilitado se ve deshabilitado, la página actual lo dice, un estado de carga admite que está cargando. Un control nunca finge.</p>
+            <p>La interacción más sofisticada es la que pasa desapercibida. El lector forma una intención, actúa, y nunca se le hace consciente de la maquinaria intermedia. Si recuerda la interacción, es porque lo interrumpió.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 07 LAYOUT SYSTEM ═══════════ -->
+
+    <section class="cx-section" id="layout">
+      <div class="cx-section__inner">
+        <header class="cx-section__head" data-reveal>
+          <span class="cx-section__num">07</span>
+          <h2 class="cx-section__title" data-en="Layout System" data-es="Sistema de composición">Layout System</h2>
+        </header>
+        <div class="cx-section__body">
+          <div class="cx-prose" data-lang="en">
+            <p>The layout rests on a few fixed commitments, applied everywhere without exception.</p>
+            <p>A single page margin frames every page — sixteen to twenty-four pixels depending on the viewport, never improvised per page. The frame is the first promise of consistency, and it is kept before the reader knows it was made.</p>
+            <p>Long-form text sits on a reading measure of 680 pixels and never runs wider, on any screen. Comfort of reading beats symmetry of layout. Images and grids may take the full frame; text may not — width that flatters a screenshot punishes a reader.</p>
+            <p>Vertical rhythm comes from the spacing scale, not from the eye. Sections breathe with the largest steps; related elements sit close. The page should read like a well-set book: the structure disappears into rhythm, and the reader simply feels carried.</p>
+          </div>
+          <div class="cx-prose" data-lang="es" style="display:none">
+            <p>La composición descansa sobre unos pocos compromisos fijos, aplicados en todas partes sin excepción.</p>
+            <p>Un solo margen de página enmarca cada página — de dieciséis a veinticuatro píxeles según el viewport, nunca improvisado por página. El marco es la primera promesa de consistencia, y se cumple antes de que el lector sepa que se hizo.</p>
+            <p>El texto largo se asienta sobre una medida de lectura de 680 píxeles y nunca corre más ancho, en ninguna pantalla. La comodidad de lectura vence a la simetría de la composición. Las imágenes y retículas pueden tomar el marco completo; el texto no — el ancho que favorece a una captura castiga a un lector.</p>
+            <p>El ritmo vertical viene de la escala de espaciado, no del ojo. Las secciones respiran con los pasos más grandes; los elementos relacionados se sientan cerca. La página debe leerse como un libro bien compuesto: la estructura desaparece en el ritmo, y el lector simplemente se siente llevado.</p>
+          </div>
+          <div class="cx-spec">
+            <p class="cx-spec__caption" data-en="Fixed commitments" data-es="Compromisos fijos">Fixed commitments</p>
+            <div class="cx-spec__row">
+              <span class="cx-spec__key" data-en="Page margin" data-es="Margen de página">Page margin</span>
+              <span class="cx-spec__val">--side · clamp(16px, 1.5vw, 24px)</span>
+            </div>
+            <div class="cx-spec__row">
+              <span class="cx-spec__key" data-en="Reading measure" data-es="Medida de lectura">Reading measure</span>
+              <span class="cx-spec__val">680px max</span>
+            </div>
+            <div class="cx-spec__row">
+              <span class="cx-spec__key" data-en="Section frame" data-es="Marco de sección">Section frame</span>
+              <span class="cx-spec__val">1080–1400px, <span data-en="centered" data-es="centrado">centered</span></span>
+            </div>
+            <div class="cx-spec__row">
+              <span class="cx-spec__key" data-en="Full width" data-es="Ancho completo">Full width</span>
+              <span class="cx-spec__val" data-en="Images and grids only — never running text" data-es="Solo imágenes y retículas — nunca texto corrido">Images and grids only — never running text</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 08 GRID ═══════════ -->
+
+    <section class="cx-section" id="grid">
+      <div class="cx-section__inner">
+        <header class="cx-section__head" data-reveal>
+          <span class="cx-section__num">08</span>
+          <h2 class="cx-section__title" data-en="Grid" data-es="Retícula">Grid</h2>
+        </header>
+        <div class="cx-section__body">
+          <div class="cx-prose" data-lang="en">
+            <p>Columns are few and honest. Content sits in one, two, three or four columns — never more. A grid the reader cannot perceive as order is not a grid; it is a spreadsheet.</p>
+            <p>One gutter token governs every grid on the site, so that columns on different pages feel like the same architecture seen from different rooms.</p>
+            <p>The grid is a promise. Kept page after page, it becomes invisible — and invisibility is the point. The reader stops seeing layout and starts seeing content.</p>
+            <p>Alignment is binary: an element is on the grid, or it is a documented exception with a reason. Close is a defect.</p>
+          </div>
+          <div class="cx-prose" data-lang="es" style="display:none">
+            <p>Las columnas son pocas y honestas. El contenido se asienta en una, dos, tres o cuatro columnas — nunca más. Una retícula que el lector no puede percibir como orden no es una retícula; es una hoja de cálculo.</p>
+            <p>Un solo token de calle gobierna todas las retículas del sitio, para que las columnas de páginas distintas se sientan como la misma arquitectura vista desde cuartos distintos.</p>
+            <p>La retícula es una promesa. Cumplida página tras página, se vuelve invisible — y la invisibilidad es el punto. El lector deja de ver composición y empieza a ver contenido.</p>
+            <p>La alineación es binaria: un elemento está en la retícula, o es una excepción documentada con una razón. Casi es un defecto.</p>
+          </div>
+          <div class="cx-spec">
+            <p class="cx-spec__caption" data-en="The four column counts" data-es="Los cuatro conteos de columnas">The four column counts</p>
+            <div class="cx-grid-demo" aria-hidden="true">
+              <div class="cx-grid-demo__row cx-grid-demo__row--1"><div class="cx-grid-demo__cell"></div></div>
+              <div class="cx-grid-demo__row cx-grid-demo__row--2"><div class="cx-grid-demo__cell"></div><div class="cx-grid-demo__cell"></div></div>
+              <div class="cx-grid-demo__row cx-grid-demo__row--3"><div class="cx-grid-demo__cell"></div><div class="cx-grid-demo__cell"></div><div class="cx-grid-demo__cell"></div></div>
+              <div class="cx-grid-demo__row cx-grid-demo__row--4"><div class="cx-grid-demo__cell"></div><div class="cx-grid-demo__cell"></div><div class="cx-grid-demo__cell"></div><div class="cx-grid-demo__cell"></div></div>
+            </div>
+            <div class="cx-spec__row cx-spec__row--gap">
+              <span class="cx-spec__key" data-en="Gutter" data-es="Calle">Gutter</span>
+              <span class="cx-spec__val">clamp(16px, 2vw, 24px)</span>
+            </div>
+            <div class="cx-spec__row">
+              <span class="cx-spec__key" data-en="Collapse" data-es="Colapso">Collapse</span>
+              <span class="cx-spec__val" data-en="Below 1024px: four becomes two, three becomes one" data-es="Bajo 1024px: cuatro se vuelve dos, tres se vuelve una">Below 1024px: four becomes two, three becomes one</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 09 WHITE SPACE ═══════════ -->
+
+    <section class="cx-section" id="white-space">
+      <div class="cx-section__inner">
+        <header class="cx-section__head" data-reveal>
+          <span class="cx-section__num">09</span>
+          <h2 class="cx-section__title" data-en="White Space" data-es="Espacio en blanco">White Space</h2>
+        </header>
+        <div class="cx-section__body">
+          <div class="cx-prose" data-lang="en">
+            <p>White space is not what remains when we finish. It is placed first, like walls in a building, and the content moves in afterwards.</p>
+            <p>The scale has eight steps, and each step separates a different order of ideas: the smallest live inside an element, the middle steps separate related elements and groups, and the largest mark the boundary between thoughts. A large space before a heading says <em>new thought</em> more clearly than any ornament could.</p>
+            <p>When a page feels crowded, the correction is removal, not compression. Squeezing everything smaller keeps the noise and adds strain; taking something out restores the silence that gives the rest its weight.</p>
+          </div>
+          <div class="cx-prose" data-lang="es" style="display:none">
+            <p>El espacio en blanco no es lo que queda cuando terminamos. Se coloca primero, como los muros de un edificio, y el contenido se muda después.</p>
+            <p>La escala tiene ocho pasos, y cada paso separa un orden distinto de ideas: los más pequeños viven dentro de un elemento, los pasos medios separan elementos y grupos relacionados, y los más grandes marcan la frontera entre pensamientos. Un espacio grande antes de un título dice <em>pensamiento nuevo</em> con más claridad que cualquier ornamento.</p>
+            <p>Cuando una página se siente saturada, la corrección es quitar, no comprimir. Encoger todo conserva el ruido y agrega tensión; sacar algo restaura el silencio que le da peso al resto.</p>
+          </div>
+          <div class="cx-spec">
+            <p class="cx-spec__caption" data-en="The spacing scale" data-es="La escala de espaciado">The spacing scale</p>
+            <div class="cx-space__row"><span class="cx-space__key">4px</span><div class="cx-space__bar" style="width: 4px;"></div></div>
+            <div class="cx-space__row"><span class="cx-space__key">8px</span><div class="cx-space__bar" style="width: 8px;"></div></div>
+            <div class="cx-space__row"><span class="cx-space__key">16px</span><div class="cx-space__bar" style="width: 16px;"></div></div>
+            <div class="cx-space__row"><span class="cx-space__key">24px</span><div class="cx-space__bar" style="width: 24px;"></div></div>
+            <div class="cx-space__row"><span class="cx-space__key">40px</span><div class="cx-space__bar" style="width: 40px;"></div></div>
+            <div class="cx-space__row"><span class="cx-space__key">64px</span><div class="cx-space__bar" style="width: 64px;"></div></div>
+            <div class="cx-space__row"><span class="cx-space__key">96px</span><div class="cx-space__bar" style="width: 96px;"></div></div>
+            <div class="cx-space__row"><span class="cx-space__key">160px</span><div class="cx-space__bar" style="width: 160px;"></div></div>
+            <div class="cx-spec__row cx-spec__row--gap">
+              <span class="cx-spec__key">4–8</span>
+              <span class="cx-spec__val" data-en="Inside an element" data-es="Dentro de un elemento">Inside an element</span>
+            </div>
+            <div class="cx-spec__row">
+              <span class="cx-spec__key">16–24</span>
+              <span class="cx-spec__val" data-en="Between related elements" data-es="Entre elementos relacionados">Between related elements</span>
+            </div>
+            <div class="cx-spec__row">
+              <span class="cx-spec__key">40–64</span>
+              <span class="cx-spec__val" data-en="Between groups" data-es="Entre grupos">Between groups</span>
+            </div>
+            <div class="cx-spec__row">
+              <span class="cx-spec__key">96–160</span>
+              <span class="cx-spec__val" data-en="Between thoughts" data-es="Entre pensamientos">Between thoughts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 10 TYPOGRAPHY ═══════════ -->
+
+    <section class="cx-section" id="typography">
+      <div class="cx-section__inner">
+        <header class="cx-section__head" data-reveal>
+          <span class="cx-section__num">10</span>
+          <h2 class="cx-section__title" data-en="Typography" data-es="Tipografía">Typography</h2>
+        </header>
+        <div class="cx-section__body">
+          <div class="cx-prose" data-lang="en">
+            <p>One family — ABC Marist — in one weight, regular, with its italic. Hierarchy that survives on a single weight is real hierarchy; hierarchy that needs seven weights is volume pretending to be order.</p>
+            <p>Case does the work that weight usually does. Uppercase with letterspacing marks labels and structure. Italic carries the secondary voice — descriptions, asides, captions. Roman is for reading. Three registers, always the same three.</p>
+            <p>Figures are old-style throughout, so numbers sit inside text like words rather than like signage.</p>
+            <p>The reading experience must be effortless. If the reader notices the typography before the sentence, the typography has failed — restraint here is not modesty, it is function.</p>
+          </div>
+          <div class="cx-prose" data-lang="es" style="display:none">
+            <p>Una familia — ABC Marist — en un peso, regular, con su itálica. La jerarquía que sobrevive con un solo peso es jerarquía real; la jerarquía que necesita siete pesos es volumen fingiendo ser orden.</p>
+            <p>Las mayúsculas hacen el trabajo que normalmente hace el peso. Las mayúsculas con espaciado marcan etiquetas y estructura. La itálica lleva la voz secundaria — descripciones, apartes, pies. La redonda es para leer. Tres registros, siempre los mismos tres.</p>
+            <p>Las cifras son elzevirianas en todo el sitio, para que los números se asienten dentro del texto como palabras y no como señalización.</p>
+            <p>La experiencia de lectura debe ser sin esfuerzo. Si el lector nota la tipografía antes que la oración, la tipografía falló — la contención aquí no es modestia, es función.</p>
+          </div>
+          <div class="cx-spec">
+            <p class="cx-spec__caption" data-en="The five voices" data-es="Las cinco voces">The five voices</p>
+            <div class="cx-type__row">
+              <span class="cx-type__key">Display · 32–56</span>
+              <span class="cx-type__sample cx-type__sample--display">Codex</span>
+            </div>
+            <div class="cx-type__row">
+              <span class="cx-type__key" data-en="Title · 24–38" data-es="Título · 24–38">Title · 24–38</span>
+              <span class="cx-type__sample cx-type__sample--title" data-en="A page is an argument" data-es="Una página es un argumento">A page is an argument</span>
+            </div>
+            <div class="cx-type__row">
+              <span class="cx-type__key" data-en="Reading · 17–20" data-es="Lectura · 17–20">Reading · 17–20</span>
+              <span class="cx-type__sample cx-type__sample--reading" data-en="Body text sits on a 680px measure with a line height of 1.55, set for long attention." data-es="El texto corrido se asienta en una medida de 680px con interlínea de 1.55, compuesto para la atención larga.">Body text sits on a 680px measure with a line height of 1.55, set for long attention.</span>
+            </div>
+            <div class="cx-type__row">
+              <span class="cx-type__key">Meta · 14–15</span>
+              <span class="cx-type__sample cx-type__sample--meta" data-en="Creative Direction &amp; Strategy — 2026" data-es="Dirección Creativa &amp; Estrategia — 2026">Creative Direction &amp; Strategy — 2026</span>
+            </div>
+            <div class="cx-type__row">
+              <span class="cx-type__key" data-en="Label · 11–14" data-es="Etiqueta · 11–14">Label · 11–14</span>
+              <span class="cx-type__sample cx-type__sample--label" data-en="Selected Work" data-es="Trabajo Seleccionado">Selected Work</span>
+            </div>
+            <div class="cx-spec__row cx-spec__row--gap">
+              <span class="cx-spec__key" data-en="Leading" data-es="Interlínea">Leading</span>
+              <span class="cx-spec__val" data-en="1.55 for reading · 1.1–1.2 for display" data-es="1.55 para lectura · 1.1–1.2 para display">1.55 for reading · 1.1–1.2 for display</span>
+            </div>
+            <div class="cx-spec__row">
+              <span class="cx-spec__key" data-en="Tracking" data-es="Tracking">Tracking</span>
+              <span class="cx-spec__val" data-en="+0.02em uppercase · slightly negative for display" data-es="+0.02em en mayúsculas · ligeramente negativo en display">+0.02em uppercase · slightly negative for display</span>
+            </div>
+            <div class="cx-spec__row">
+              <span class="cx-spec__key" data-en="Figures" data-es="Cifras">Figures</span>
+              <span class="cx-spec__val" data-en="Old-style, everywhere" data-es="Elzevirianas, en todo el sitio">Old-style, everywhere</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 11 COLOR ═══════════ -->
+
+    <section class="cx-section" id="color">
+      <div class="cx-section__inner">
+        <header class="cx-section__head" data-reveal>
+          <span class="cx-section__num">11</span>
+          <h2 class="cx-section__title">Color</h2>
+        </header>
+        <div class="cx-section__body">
+          <div class="cx-prose" data-lang="en">
+            <p>Four colors, two worlds. Paper and ink in the light. Night and bone in the dark. Rules and divisions use the ink at eight to ten percent — present, never loud.</p>
+            <p>Color here is material, not mood. The palette is the room; the work is the color. Photography and projects supply every hue the site will ever need, and the neutral ground guarantees they are never contradicted by their own container.</p>
+            <p>Anything new must earn its pigment. A color is added when it carries information — never to decorate, never to refresh, never because a season changed.</p>
+          </div>
+          <div class="cx-prose" data-lang="es" style="display:none">
+            <p>Cuatro colores, dos mundos. Papel y tinta en la luz. Noche y hueso en la oscuridad. Las líneas y divisiones usan la tinta al ocho o diez por ciento — presentes, nunca ruidosas.</p>
+            <p>El color aquí es material, no ánimo. La paleta es la habitación; el trabajo es el color. La fotografía y los proyectos aportan cada matiz que el sitio necesitará, y el fondo neutro garantiza que nunca los contradiga su propio contenedor.</p>
+            <p>Todo lo nuevo debe ganarse su pigmento. Un color se agrega cuando lleva información — nunca para decorar, nunca para refrescar, nunca porque cambió la temporada.</p>
+          </div>
+          <div class="cx-spec">
+            <p class="cx-spec__caption" data-en="The palette" data-es="La paleta">The palette</p>
+            <div class="cx-swatches">
+              <div class="cx-swatch">
+                <div class="cx-swatch__chip" style="background:#f9f9f5;"></div>
+                <span class="cx-swatch__name" data-en="Paper" data-es="Papel">Paper</span>
+                <span class="cx-swatch__hex">#F9F9F5</span>
+              </div>
+              <div class="cx-swatch">
+                <div class="cx-swatch__chip" style="background:#1d1d1b;"></div>
+                <span class="cx-swatch__name" data-en="Ink" data-es="Tinta">Ink</span>
+                <span class="cx-swatch__hex">#1D1D1B</span>
+              </div>
+              <div class="cx-swatch">
+                <div class="cx-swatch__chip" style="background:#141413;"></div>
+                <span class="cx-swatch__name" data-en="Night" data-es="Noche">Night</span>
+                <span class="cx-swatch__hex">#141413</span>
+              </div>
+              <div class="cx-swatch">
+                <div class="cx-swatch__chip" style="background:#e8e5de;"></div>
+                <span class="cx-swatch__name" data-en="Bone" data-es="Hueso">Bone</span>
+                <span class="cx-swatch__hex">#E8E5DE</span>
+              </div>
+            </div>
+            <div class="cx-spec__row cx-spec__row--gap">
+              <span class="cx-spec__key" data-en="Rules" data-es="Líneas">Rules</span>
+              <span class="cx-spec__val" data-en="Ink at 8% (light) · bone at 10% (dark)" data-es="Tinta al 8% (claro) · hueso al 10% (oscuro)">Ink at 8% (light) · bone at 10% (dark)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 12 MOTION ═══════════ -->
+
+    <section class="cx-section" id="motion">
+      <div class="cx-section__inner">
+        <header class="cx-section__head" data-reveal>
+          <span class="cx-section__num">12</span>
+          <h2 class="cx-section__title" data-en="Motion" data-es="Movimiento">Motion</h2>
+        </header>
+        <div class="cx-section__body">
+          <div class="cx-prose" data-lang="en">
+            <p>Motion here is almost invisible: fast, elegant, purposeful. It exists to communicate state — arrival, response, change — and for nothing else.</p>
+            <p>Nothing loops for attention. Nothing bounces. Nothing celebrates itself. Ambient motion is permitted for exactly one purpose — to indicate that a collection continues beyond the frame — and it pauses the moment a hand approaches.</p>
+            <p>Reduced-motion preferences are honored completely. Every animation is a courtesy, and every courtesy can be declined.</p>
+          </div>
+          <div class="cx-prose" data-lang="es" style="display:none">
+            <p>El movimiento aquí es casi invisible: rápido, elegante, con propósito. Existe para comunicar estado — llegada, respuesta, cambio — y para nada más.</p>
+            <p>Nada se repite para llamar la atención. Nada rebota. Nada se celebra a sí mismo. El movimiento ambiental se permite para exactamente un propósito — indicar que una colección continúa más allá del marco — y se detiene en cuanto una mano se acerca.</p>
+            <p>La preferencia de movimiento reducido se respeta por completo. Cada animación es una cortesía, y toda cortesía se puede rechazar.</p>
+          </div>
+          <div class="cx-spec">
+            <p class="cx-spec__caption" data-en="The three durations" data-es="Las tres duraciones">The three durations</p>
+            <div class="cx-spec__row">
+              <span class="cx-spec__key">300 ms</span>
+              <span class="cx-spec__val" data-en="Feedback — hover, focus · ease-out" data-es="Respuesta — hover, foco · ease-out">Feedback — hover, focus · ease-out</span>
+            </div>
+            <div class="cx-spec__row">
+              <span class="cx-spec__key">350–500 ms</span>
+              <span class="cx-spec__val" data-en="State change — theme, menu, image swap · cubic-bezier(0.25, 1, 0.5, 1)" data-es="Cambio de estado — tema, menú, cambio de imagen · cubic-bezier(0.25, 1, 0.5, 1)">State change — theme, menu, image swap · cubic-bezier(0.25, 1, 0.5, 1)</span>
+            </div>
+            <div class="cx-spec__row">
+              <span class="cx-spec__key">≤ 900 ms</span>
+              <span class="cx-spec__val" data-en="Entrance — once per element, never repeated" data-es="Entrada — una vez por elemento, nunca repetida">Entrance — once per element, never repeated</span>
+            </div>
+            <div class="cx-motion-demo">
+              <a class="cx-motion-demo__link" href="#motion" data-en="Hover this link" data-es="Pasa el cursor por este enlace">Hover this link</a>
+              <span class="cx-motion-demo__note" data-en="The underline draws in over 300 ms. It confirms a target; it decorates nothing." data-es="El subrayado se dibuja en 300 ms. Confirma un objetivo; no decora nada.">The underline draws in over 300 ms. It confirms a target; it decorates nothing.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 13 COMPONENTS ═══════════ -->
+
+    <section class="cx-section" id="components">
+      <div class="cx-section__inner">
+        <header class="cx-section__head" data-reveal>
+          <span class="cx-section__num">13</span>
+          <h2 class="cx-section__title" data-en="Components" data-es="Componentes">Components</h2>
+        </header>
+        <div class="cx-section__body">
+          <div class="cx-prose" data-lang="en">
+            <p>The inventory is small on purpose. Six pieces build nearly every page, and each behaves identically wherever it appears — same spacing, same response, same voice. Sameness is the feature.</p>
+            <p>Before a new component is drawn, the inventory is exhausted first. Most new needs turn out to be an existing component with better content.</p>
+            <p>When a new component truly earns its place, it enters this codex with its reason — or it does not enter the site.</p>
+          </div>
+          <div class="cx-prose" data-lang="es" style="display:none">
+            <p>El inventario es pequeño a propósito. Seis piezas construyen casi todas las páginas, y cada una se comporta idéntica donde aparezca — mismo espaciado, misma respuesta, misma voz. La igualdad es la funcionalidad.</p>
+            <p>Antes de dibujar un componente nuevo, primero se agota el inventario. La mayoría de las necesidades nuevas resultan ser un componente existente con mejor contenido.</p>
+            <p>Cuando un componente nuevo de verdad se gana su lugar, entra a este códice con su razón — o no entra al sitio.</p>
+          </div>
+          <div class="cx-spec">
+            <p class="cx-spec__caption" data-en="The inventory" data-es="El inventario">The inventory</p>
+            <div class="cx-comp">
+              <p class="cx-comp__caption" data-en="Label — names a region, learned once" data-es="Etiqueta — nombra una región, se aprende una vez">Label — names a region, learned once</p>
+              <span class="cx-ex-label" data-en="Selected Work" data-es="Trabajo Seleccionado">Selected Work</span>
+            </div>
+            <div class="cx-comp">
+              <p class="cx-comp__caption" data-en="Rule — one pixel, separates without shouting" data-es="Línea — un píxel, separa sin gritar">Rule — one pixel, separates without shouting</p>
+              <hr class="cx-ex-rule">
+            </div>
+            <div class="cx-comp">
+              <p class="cx-comp__caption" data-en="Meta row — a fact and its label" data-es="Fila de datos — un hecho y su etiqueta">Meta row — a fact and its label</p>
+              <div class="cx-ex-meta">
+                <span class="cx-ex-meta__label" data-en="Year" data-es="Año">Year</span>
+                <span class="cx-ex-meta__value">2026</span>
+              </div>
+            </div>
+            <div class="cx-comp">
+              <p class="cx-comp__caption" data-en="Caption stack — name, discipline, year" data-es="Pie apilado — nombre, disciplina, año">Caption stack — name, discipline, year</p>
+              <div>
+                <span class="cx-ex-stack__name">RegenTrace</span>
+                <span class="cx-ex-stack__desc" data-en="Creative Direction &amp; Strategy" data-es="Dirección Creativa &amp; Estrategia">Creative Direction &amp; Strategy</span>
+                <span class="cx-ex-stack__year">2024</span>
+              </div>
+            </div>
+            <div class="cx-comp">
+              <p class="cx-comp__caption" data-en="Text link — underlined, because links look like links" data-es="Enlace de texto — subrayado, porque los enlaces parecen enlaces">Text link — underlined, because links look like links</p>
+              <a class="cx-ex-link" href="trabajo.html" data-en="View All" data-es="Ver Todo">View All</a>
+            </div>
+            <div class="cx-comp">
+              <p class="cx-comp__caption" data-en="Index row — a list entry that respects the reader" data-es="Fila de índice — una entrada de lista que respeta al lector">Index row — a list entry that respects the reader</p>
+              <div class="cx-ex-index">
+                <span class="cx-ex-index__name" data-en="A page is an argument" data-es="Una página es un argumento">A page is an argument</span>
+                <span class="cx-ex-index__meta">2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 14 ICONOGRAPHY ═══════════ -->
+
+    <section class="cx-section" id="iconography">
+      <div class="cx-section__inner">
+        <header class="cx-section__head" data-reveal>
+          <span class="cx-section__num">14</span>
+          <h2 class="cx-section__title" data-en="Iconography" data-es="Iconografía">Iconography</h2>
+        </header>
+        <div class="cx-section__body">
+          <div class="cx-prose" data-lang="en">
+            <p>Words first. A word is unambiguous in a way a pictogram never is — and this site lives in two languages, where a word can be translated but a misread icon cannot apologize.</p>
+            <p>When a symbol is genuinely clearer — close, menu, an arrow — it is drawn with the same pen everywhere: a 1.5-pixel stroke, current text color, plain geometry, no fill, no container, no ornament. The symbol should look like it was written by the same hand as the type beside it.</p>
+            <p>No icon libraries. An imported icon carries someone else&rsquo;s voice, and a page that speaks with one voice cannot afford a second.</p>
+          </div>
+          <div class="cx-prose" data-lang="es" style="display:none">
+            <p>Primero las palabras. Una palabra es inequívoca de un modo que un pictograma nunca es — y este sitio vive en dos idiomas, donde una palabra puede traducirse pero un ícono mal leído no puede disculparse.</p>
+            <p>Cuando un símbolo es genuinamente más claro — cerrar, menú, una flecha — se dibuja con la misma pluma en todas partes: trazo de 1.5 píxeles, el color del texto, geometría simple, sin relleno, sin contenedor, sin ornamento. El símbolo debe verse escrito por la misma mano que la tipografía a su lado.</p>
+            <p>Sin librerías de íconos. Un ícono importado trae la voz de alguien más, y una página que habla con una sola voz no puede permitirse una segunda.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 15 PHOTOGRAPHY ═══════════ -->
+
+    <section class="cx-section" id="photography">
+      <div class="cx-section__inner">
+        <header class="cx-section__head" data-reveal>
+          <span class="cx-section__num">15</span>
+          <h2 class="cx-section__title" data-en="Photography" data-es="Fotografía">Photography</h2>
+        </header>
+        <div class="cx-section__body">
+          <div class="cx-prose" data-lang="en">
+            <p>Photographs are documents, not decoration. Each earns its place by showing something the text cannot say; an image that merely fills space is removed with the same discipline as a needless word.</p>
+            <p>Natural light and honest color. No filters that lie about a place or a person. The photograph may be quiet, patient, imperfect — but it may not pretend.</p>
+            <p>Every image is captioned like an archive entry: name, place or discipline, year. A photograph without a caption is a claim without evidence.</p>
+            <p>Images take their size from the grid, never from enthusiasm. A full-width image is an editorial decision, made rarely, so that when it happens the reader feels it.</p>
+          </div>
+          <div class="cx-prose" data-lang="es" style="display:none">
+            <p>Las fotografías son documentos, no decoración. Cada una se gana su lugar mostrando algo que el texto no puede decir; una imagen que solo llena espacio se elimina con la misma disciplina que una palabra innecesaria.</p>
+            <p>Luz natural y color honesto. Sin filtros que mientan sobre un lugar o una persona. La fotografía puede ser callada, paciente, imperfecta — pero no puede fingir.</p>
+            <p>Cada imagen lleva pie como una entrada de archivo: nombre, lugar o disciplina, año. Una fotografía sin pie es una afirmación sin evidencia.</p>
+            <p>Las imágenes toman su tamaño de la retícula, nunca del entusiasmo. Una imagen a ancho completo es una decisión editorial, tomada pocas veces, para que cuando suceda el lector la sienta.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 16 ACCESSIBILITY ═══════════ -->
+
+    <section class="cx-section" id="accessibility">
+      <div class="cx-section__inner">
+        <header class="cx-section__head" data-reveal>
+          <span class="cx-section__num">16</span>
+          <h2 class="cx-section__title" data-en="Accessibility" data-es="Accesibilidad">Accessibility</h2>
+        </header>
+        <div class="cx-section__body">
+          <div class="cx-prose" data-lang="en">
+            <p>Clarity is respect, and respect does not have system requirements.</p>
+            <p>Text is real text, never an image of text. Contrast meets AA at minimum. Focus is always visible, and everything that works with a pointer works with a keyboard. Motion can be declined, and the page loses nothing when it is. Images carry alternative text written with the same care as captions. Both languages are declared correctly, so a screen reader pronounces Spanish as Spanish.</p>
+            <p>Accessibility is not a checklist run at the end. It is part of what the word <em>finished</em> means here. A page that excludes someone is not restrained or elegant — it is broken, in the plainest sense.</p>
+          </div>
+          <div class="cx-prose" data-lang="es" style="display:none">
+            <p>La claridad es respeto, y el respeto no tiene requisitos de sistema.</p>
+            <p>El texto es texto real, nunca una imagen de texto. El contraste cumple AA como mínimo. El foco siempre es visible, y todo lo que funciona con un puntero funciona con un teclado. El movimiento puede rechazarse, y la página no pierde nada cuando eso pasa. Las imágenes llevan texto alternativo escrito con el mismo cuidado que los pies. Ambos idiomas se declaran correctamente, para que un lector de pantalla pronuncie el español como español.</p>
+            <p>La accesibilidad no es una lista que se revisa al final. Es parte de lo que la palabra <em>terminado</em> significa aquí. Una página que excluye a alguien no es contenida ni elegante — está rota, en el sentido más simple.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 17 QUALITY STANDARD ═══════════ -->
+
+    <section class="cx-section" id="quality">
+      <div class="cx-section__inner">
+        <header class="cx-section__head" data-reveal>
+          <span class="cx-section__num">17</span>
+          <h2 class="cx-section__title" data-en="Quality Standard" data-es="Estándar de calidad">Quality Standard</h2>
+        </header>
+        <div class="cx-section__body">
+          <div class="cx-prose" data-lang="en">
+            <p>Before anything ships, it answers the same seven questions. A single <em>no</em> means it is not finished — not almost finished, not finished except for.</p>
+            <ul class="cx-list">
+              <li>Does every element justify its existence?</li>
+              <li>Does it hold in both languages and both themes?</li>
+              <li>Does it work at 360 pixels and at 1440?</li>
+              <li>Can it be used by keyboard alone?</li>
+              <li>Read aloud, does it sound like a person?</li>
+              <li>Would it survive being printed?</li>
+              <li>Is it consistent with this codex — and if not, which of the two is wrong?</li>
+            </ul>
+            <p>Quality is not an inspection at the end. It is the habit of asking these questions early enough that the answers are cheap to change.</p>
+          </div>
+          <div class="cx-prose" data-lang="es" style="display:none">
+            <p>Antes de publicarse, todo responde las mismas siete preguntas. Un solo <em>no</em> significa que no está terminado — no casi terminado, no terminado excepto por.</p>
+            <ul class="cx-list">
+              <li>¿Cada elemento justifica su existencia?</li>
+              <li>¿Se sostiene en ambos idiomas y ambos temas?</li>
+              <li>¿Funciona a 360 píxeles y a 1440?</li>
+              <li>¿Se puede usar solo con teclado?</li>
+              <li>Leído en voz alta, ¿suena como una persona?</li>
+              <li>¿Sobreviviría impreso?</li>
+              <li>¿Es consistente con este códice — y si no, cuál de los dos está mal?</li>
+            </ul>
+            <p>La calidad no es una inspección al final. Es el hábito de hacer estas preguntas lo bastante temprano para que las respuestas sean baratas de cambiar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 18 THINGS WE NEVER DO ═══════════ -->
+
+    <section class="cx-section" id="never">
+      <div class="cx-section__inner">
+        <header class="cx-section__head" data-reveal>
+          <span class="cx-section__num">18</span>
+          <h2 class="cx-section__title" data-en="Things We Never Do" data-es="Lo que nunca hacemos">Things We Never Do</h2>
+        </header>
+        <div class="cx-section__body">
+          <div class="cx-prose" data-lang="en">
+            <p>Rules about what not to do age better than rules about what to do. These are permanent.</p>
+            <ul class="cx-list">
+              <li><strong>Decorate.</strong> <em>Nothing exists because it looks nice.</em></li>
+              <li><strong>Follow trend surfaces.</strong> <em>No glass effects, no atmospheric gradients, no borrowed aesthetics. Trends date; utility does not.</em></li>
+              <li><strong>Shout with type.</strong> <em>Oversized text used only for impact is volume pretending to be hierarchy.</em></li>
+              <li><strong>Ship placeholder text.</strong> <em>If the real words do not exist yet, the design is not ready to be judged.</em></li>
+              <li><strong>Animate for delight.</strong> <em>Motion that informs nothing steals attention and gives nothing back.</em></li>
+              <li><strong>Use dark patterns.</strong> <em>No manufactured urgency, no hidden exits, no tricks. A visitor who feels manipulated once never trusts the work again.</em></li>
+              <li><strong>Ship one language and promise the other.</strong> <em>Both, or not yet.</em></li>
+              <li><strong>Track people.</strong> <em>No third-party trackers. A reader&rsquo;s attention is a gift, not a data source.</em></li>
+              <li><strong>Say innovative, passionate, world-class.</strong> <em>Words that could describe anyone describe no one.</em></li>
+              <li><strong>Ship anything we would not sign.</strong> <em>Every page carries a name. That is the whole quality system, reduced to one sentence.</em></li>
+            </ul>
+          </div>
+          <div class="cx-prose" data-lang="es" style="display:none">
+            <p>Las reglas sobre lo que no se hace envejecen mejor que las reglas sobre lo que sí. Estas son permanentes.</p>
+            <ul class="cx-list">
+              <li><strong>Decorar.</strong> <em>Nada existe porque se ve bonito.</em></li>
+              <li><strong>Seguir superficies de moda.</strong> <em>Sin efectos de vidrio, sin degradados atmosféricos, sin estéticas prestadas. Las modas caducan; la utilidad no.</em></li>
+              <li><strong>Gritar con la tipografía.</strong> <em>El texto enorme usado solo por impacto es volumen fingiendo ser jerarquía.</em></li>
+              <li><strong>Publicar texto de relleno.</strong> <em>Si las palabras reales aún no existen, el diseño no está listo para juzgarse.</em></li>
+              <li><strong>Animar por gusto.</strong> <em>El movimiento que no informa roba atención y no devuelve nada.</em></li>
+              <li><strong>Usar patrones oscuros.</strong> <em>Sin urgencia fabricada, sin salidas escondidas, sin trucos. Un visitante que se siente manipulado una vez no vuelve a confiar en el trabajo.</em></li>
+              <li><strong>Publicar un idioma y prometer el otro.</strong> <em>Ambos, o todavía no.</em></li>
+              <li><strong>Rastrear personas.</strong> <em>Sin rastreadores de terceros. La atención de un lector es un regalo, no una fuente de datos.</em></li>
+              <li><strong>Decir innovador, apasionado, de clase mundial.</strong> <em>Las palabras que podrían describir a cualquiera no describen a nadie.</em></li>
+              <li><strong>Publicar algo que no firmaríamos.</strong> <em>Cada página lleva un nombre. Ese es todo el sistema de calidad, reducido a una oración.</em></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ COLOPHON ═══════════ -->
+
+    <section class="cx-colophon" data-reveal>
+      <p>
+        <span class="cx-colophon__mark" data-en="Colophon" data-es="Colofón">Colophon</span>
+        <span data-lang="en">TORRES Codex, Edition 1. Written and designed in Guatemala City, 2026. Set in ABC Marist. Revised when the work demands it — never versioned for its own sake.</span>
+        <span data-lang="es" style="display:none">TORRES Codex, Edición 1. Escrito y diseñado en Ciudad de Guatemala, 2026. Compuesto en ABC Marist. Revisado cuando el trabajo lo exige — nunca versionado por sí mismo.</span>
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="footer" data-reveal>
+    <div class="footer__top">
+      <p class="footer__name">Alejandro Torres</p>
+    </div>
+    <p class="footer__tagline" data-en="Creative Direction &amp; Brand Strategy" data-es="Dirección Creativa &amp; Estrategia de Marca">Creative Direction &amp; Brand Strategy</p>
+    <span class="footer__year">© 2026</span>
+  </footer>
+
+  <script src="js/main.js?v=83"></script>
+</body>
+</html>
