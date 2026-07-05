@@ -1,12 +1,52 @@
 /* ═══════════════════════════════════════════════════════
-   TORRES CODEX
+   TORRES CODEX — Edition 1, revised
    Loaded only by codex.html, after style.css.
-   Every value here comes from the scale the codex itself
-   documents. If a value appears that the codex does not
-   name, one of the two is wrong.
+
+   One axis. Everything on this page — cover, contents,
+   sections, colophon — hangs from the same manuscript
+   grid: an apparatus rail and a reading measure, set
+   against the left of the page. The silence at the right
+   is placed, not left over.
+
+   Two voices. Bradford speaks; a plain grotesque measures.
+   Marist remains the voice of the site's chrome.
+
+   Every value below belongs to the scale the codex names.
    ═══════════════════════════════════════════════════════ */
 
+@font-face {
+  font-family: 'Bradford';
+  src: url('../fonts/BradfordLL-Book.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bradford';
+  src: url('../fonts/BradfordLL-BookItalic.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bradford';
+  src: url('../fonts/BradfordLL-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 .cx {
+  /* Voices — §10 Typography */
+  --serif: 'Bradford', Georgia, 'Times New Roman', serif;
+  --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  /* Materials — §11 Color */
+  --graphite: color-mix(in srgb, var(--fg) 62%, var(--bg));
+  --stone: color-mix(in srgb, var(--fg) 14%, transparent);
+
   /* Spacing scale — §09 White Space */
   --s-1: 4px;
   --s-2: 8px;
@@ -17,11 +57,37 @@
   --s-7: 96px;
   --s-8: 160px;
 
-  /* Reading measure — §07 Layout System */
+  /* Manuscript grid — §07 Layout */
+  --rail: 168px;
   --measure: 680px;
+  --gutter: clamp(40px, 5vw, 88px);
+  --edge: max(var(--side), 7vw);
 
-  /* Section frame */
-  --frame: 1080px;
+  font-family: var(--serif);
+}
+
+/* ── The one axis ──
+   Every block shares this grid. Nothing is centered. */
+
+.cx-band {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, var(--measure));
+  column-gap: var(--gutter);
+  padding-left: var(--edge);
+  padding-right: var(--side);
+}
+
+/* ── Apparatus — the engineer's hand ── */
+
+.cx-ap {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  font-variant-numeric: lining-nums;
+  font-feature-settings: 'onum' 0;
 }
 
 /* ── Skip link — §16 Accessibility ── */
@@ -34,17 +100,14 @@
   padding: var(--s-2) var(--s-3);
   background: var(--bg);
   color: var(--fg);
-  font-size: 14px;
-  letter-spacing: var(--ls);
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   border: 1px solid var(--fg);
 }
 
-.cx-skip:focus {
-  top: var(--side);
-}
-
-/* ── Focus visibility — §16 Accessibility ── */
+.cx-skip:focus { top: var(--side); }
 
 .cx a:focus-visible,
 .cx button:focus-visible,
@@ -54,79 +117,67 @@
 }
 
 /* ═══════════════════════════════════════════════════════
-   COVER — a title page, not a hero
+   COVER — a title page on the axis, not a hero
    ═══════════════════════════════════════════════════════ */
 
 .cx-cover {
-  padding: clamp(180px, 28vh, 320px) var(--side) clamp(96px, 14vh, 180px);
-  text-align: center;
+  padding-top: clamp(150px, 22vh, 260px);
+  padding-bottom: clamp(72px, 10vh, 128px);
 }
 
-.cx-cover__kicker {
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  display: block;
-  margin-bottom: var(--s-4);
+.cx-cover__rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding-top: 10px;
 }
 
 .cx-cover__title {
-  font-size: clamp(40px, 6vw, 76px);
+  font-size: clamp(34px, 4.2vw, 52px);
   font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
   margin: 0;
 }
 
-.cx-cover__subtitle {
-  font-size: clamp(17px, 1.5vw, 21px);
+.cx-cover__statement {
+  font-size: clamp(18px, 1.6vw, 22px);
   font-style: italic;
-  letter-spacing: var(--ls-tight);
+  line-height: 1.5;
+  color: var(--graphite);
   margin-top: var(--s-4);
+  max-width: 26em;
 }
 
 .cx-cover__edition {
   display: block;
-  font-size: 14px;
-  letter-spacing: var(--ls);
-  text-transform: uppercase;
   margin-top: var(--s-6);
 }
 
 /* ═══════════════════════════════════════════════════════
-   PREAMBLE — the foreword
+   PREAMBLE
    ═══════════════════════════════════════════════════════ */
 
 .cx-preamble {
-  max-width: var(--measure);
-  margin: 0 auto;
-  padding: 0 var(--side) clamp(96px, 12vw, 160px);
+  padding-bottom: clamp(72px, 10vw, 128px);
 }
+
+.cx-preamble__body { grid-column: 2; }
 
 .cx-preamble p {
-  font-size: clamp(19px, 1.6vw, 23px);
+  font-size: clamp(18px, 1.5vw, 21px);
   line-height: 1.6;
-  letter-spacing: var(--ls-tight);
+  letter-spacing: 0.002em;
 }
 
-.cx-preamble p + p { margin-top: 1.4em; }
+.cx-preamble p + p { margin-top: 1.3em; }
 
 /* ═══════════════════════════════════════════════════════
    CONTENTS
    ═══════════════════════════════════════════════════════ */
 
 .cx-toc {
-  max-width: var(--frame);
-  margin: 0 auto;
-  padding: 0 var(--side) clamp(96px, 12vw, 160px);
-}
-
-.cx-toc__label {
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin: 0 0 var(--s-4);
+  padding-bottom: clamp(96px, 13vw, 176px);
 }
 
 .cx-toc__list {
@@ -137,50 +188,39 @@
   column-gap: var(--s-6);
 }
 
-.cx-toc__list li {
-  break-inside: avoid;
-}
+.cx-toc__list li { break-inside: avoid; }
 
 .cx-toc__list a {
   display: flex;
   align-items: baseline;
   gap: var(--s-3);
-  padding: 10px 0;
-  border-top: 1px solid var(--faint);
+  padding: 9px 0;
+  border-top: 1px solid var(--stone);
   transition: opacity 0.3s ease-out;
 }
 
 .cx-toc__list a:hover { opacity: 0.5; }
 
-.cx-toc__num {
-  font-size: 12px;
-  letter-spacing: var(--ls);
-  min-width: 24px;
-}
+.cx-toc__num { min-width: 22px; }
 
 .cx-toc__name {
-  font-size: 16px;
-  letter-spacing: var(--ls-tight);
+  font-size: 15px;
+  line-height: 1.3;
 }
 
 /* ═══════════════════════════════════════════════════════
-   SECTIONS — number and title hold the margin,
+   SECTIONS — number and title hold the rail,
    text holds the measure
    ═══════════════════════════════════════════════════════ */
 
 .cx-section {
-  max-width: var(--frame);
-  margin: 0 auto;
-  padding: 0 var(--side);
   scroll-margin-top: 88px;
 }
 
-.cx-section__inner {
-  display: grid;
-  grid-template-columns: 200px minmax(0, var(--measure));
-  column-gap: clamp(40px, 6vw, 96px);
-  border-top: 1px solid var(--faint);
-  padding: clamp(56px, 7vw, 96px) 0 clamp(72px, 9vw, 128px);
+.cx-section > .cx-band {
+  border-top: 1px solid var(--stone);
+  padding-top: clamp(48px, 6vw, 80px);
+  padding-bottom: clamp(72px, 9vw, 128px);
 }
 
 .cx-section__head {
@@ -191,42 +231,35 @@
 
 .cx-section__num {
   display: block;
-  font-size: 12px;
-  letter-spacing: 0.08em;
   margin-bottom: var(--s-2);
 }
 
 .cx-section__title {
-  font-size: 24px;
+  font-size: 19px;
   font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+  letter-spacing: 0;
+  line-height: 1.3;
   margin: 0;
 }
 
-/* ── Prose ── */
+/* ── Prose: a statement, then support ── */
+
+.cx-prose .cx-lead {
+  font-size: clamp(21px, 1.9vw, 26px);
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  margin: 0 0 var(--s-4);
+}
 
 .cx-prose p {
-  font-size: clamp(17px, 1.3vw, 19px);
-  line-height: 1.55;
-  letter-spacing: 0.005em;
+  font-size: 17px;
+  line-height: 1.6;
+  letter-spacing: 0.002em;
 }
 
-.cx-prose p + p { margin-top: 1.4em; }
+.cx-prose p + p { margin-top: 1.3em; }
 
 .cx-prose em { font-style: italic; }
-
-/* ── Sub-label inside a section ── */
-
-.cx-h3 {
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin: var(--s-6) 0 var(--s-3);
-}
-
-.cx-prose > .cx-h3:first-child { margin-top: 0; }
 
 /* ═══════════════════════════════════════════════════════
    NUMBERED PRINCIPLES — §02
@@ -234,7 +267,7 @@
 
 .cx-principles {
   list-style: none;
-  margin: 0;
+  margin: var(--s-4) 0 0;
   padding: 0;
   counter-reset: principle;
 }
@@ -242,72 +275,62 @@
 .cx-principles li {
   counter-increment: principle;
   display: grid;
-  grid-template-columns: 40px 1fr;
+  grid-template-columns: 36px 1fr;
   gap: var(--s-3);
-  padding: var(--s-3) 0;
-  border-top: 1px solid var(--faint);
+  padding: 14px 0;
+  border-top: 1px solid var(--stone);
 }
-
-.cx-principles li:first-child { border-top: none; padding-top: 0; }
 
 .cx-principles li::before {
   content: counter(principle, decimal-leading-zero);
-  font-size: 12px;
-  letter-spacing: var(--ls);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--graphite);
+  font-variant-numeric: lining-nums;
+  font-feature-settings: 'onum' 0;
   padding-top: 4px;
 }
 
 .cx-principles strong {
-  display: block;
-  font-size: 17px;
-  letter-spacing: var(--ls-tight);
-  line-height: 1.35;
+  font-weight: 700;
+  font-size: 15.5px;
+  line-height: 1.4;
 }
 
 .cx-principles span {
-  display: block;
-  font-size: 15px;
+  font-size: 15.5px;
   font-style: italic;
-  letter-spacing: var(--ls-tight);
   line-height: 1.4;
-  margin-top: 2px;
+  color: var(--graphite);
 }
 
 /* ═══════════════════════════════════════════════════════
-   SPECIFICATION ROWS — shared by several sections
+   SPECIFICATIONS — shared apparatus tables
    ═══════════════════════════════════════════════════════ */
 
-.cx-spec {
-  margin-top: var(--s-6);
-}
+.cx-spec { margin-top: var(--s-6); }
 
 .cx-spec__caption {
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   margin-bottom: var(--s-3);
 }
 
 .cx-spec__row {
   display: grid;
-  grid-template-columns: 180px 1fr;
+  grid-template-columns: 168px 1fr;
   gap: var(--s-3);
-  padding: 10px 0;
-  border-top: 1px solid var(--faint);
-  font-size: 14px;
-  line-height: 1.45;
+  padding: 9px 0;
+  border-top: 1px solid var(--stone);
 }
 
-.cx-spec__row:last-child { border-bottom: 1px solid var(--faint); }
+.cx-spec__row:last-child { border-bottom: 1px solid var(--stone); }
 
-.cx-spec__key {
-  letter-spacing: var(--ls);
-  text-transform: uppercase;
-  font-size: 12px;
-  padding-top: 2px;
+.cx-spec__key { padding-top: 3px; }
+
+.cx-spec__val {
+  font-size: 15px;
+  line-height: 1.5;
 }
-
-.cx-spec__val { letter-spacing: var(--ls-tight); }
 
 /* ═══════════════════════════════════════════════════════
    TYPE SPECIMEN — §10
@@ -315,28 +338,23 @@
 
 .cx-type__row {
   display: grid;
-  grid-template-columns: 180px 1fr;
+  grid-template-columns: 168px 1fr;
   gap: var(--s-3);
   align-items: baseline;
   padding: var(--s-3) 0;
-  border-top: 1px solid var(--faint);
+  border-top: 1px solid var(--stone);
 }
 
-.cx-type__row:last-child { border-bottom: 1px solid var(--faint); }
+.cx-type__row:last-of-type { border-bottom: none; }
 
-.cx-type__key {
-  font-size: 12px;
-  letter-spacing: var(--ls);
-  text-transform: uppercase;
-}
+.cx-type__sample { line-height: 1.25; min-width: 0; overflow-wrap: break-word; }
 
-.cx-type__sample { line-height: 1.2; min-width: 0; overflow-wrap: break-word; }
-
-.cx-type__sample--display { font-size: clamp(32px, 4vw, 56px); letter-spacing: -0.03em; }
-.cx-type__sample--title   { font-size: clamp(24px, 3vw, 38px); letter-spacing: -0.01em; }
-.cx-type__sample--reading { font-size: 18px; line-height: 1.55; letter-spacing: 0.005em; }
-.cx-type__sample--meta    { font-size: 14px; font-style: italic; letter-spacing: var(--ls-tight); }
-.cx-type__sample--label   { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.cx-type__sample--title     { font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -0.01em; }
+.cx-type__sample--lead      { font-size: 22px; letter-spacing: -0.005em; }
+.cx-type__sample--reading   { font-size: 17px; line-height: 1.6; }
+.cx-type__sample--emphasis  { font-size: 15.5px; font-weight: 700; }
+.cx-type__sample--secondary { font-size: 15px; font-style: italic; color: var(--graphite); }
+.cx-type__sample--apparatus { font-family: var(--sans); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--graphite); }
 
 /* ═══════════════════════════════════════════════════════
    SPACING SCALE — §09
@@ -344,49 +362,16 @@
 
 .cx-space__row {
   display: grid;
-  grid-template-columns: 180px 1fr;
+  grid-template-columns: 168px 1fr;
   gap: var(--s-3);
   align-items: center;
-  padding: 10px 0;
-  border-top: 1px solid var(--faint);
-}
-
-.cx-space__row:last-child { border-bottom: 1px solid var(--faint); }
-
-.cx-space__key {
-  font-size: 12px;
-  letter-spacing: var(--ls);
-  text-transform: uppercase;
+  padding: 8px 0;
+  border-top: 1px solid var(--stone);
 }
 
 .cx-space__bar {
-  height: 14px;
+  height: 12px;
   background: var(--fg);
-}
-
-/* ═══════════════════════════════════════════════════════
-   GRID DIAGRAM — §08
-   ═══════════════════════════════════════════════════════ */
-
-.cx-grid-demo {
-  display: grid;
-  gap: var(--s-3);
-  margin-top: var(--s-3);
-}
-
-.cx-grid-demo__row {
-  display: grid;
-  gap: clamp(16px, 2vw, 24px);
-}
-
-.cx-grid-demo__row--1 { grid-template-columns: 1fr; }
-.cx-grid-demo__row--2 { grid-template-columns: repeat(2, 1fr); }
-.cx-grid-demo__row--3 { grid-template-columns: repeat(3, 1fr); }
-.cx-grid-demo__row--4 { grid-template-columns: repeat(4, 1fr); }
-
-.cx-grid-demo__cell {
-  height: 40px;
-  border: 1px solid var(--faint);
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -397,28 +382,28 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: clamp(16px, 2vw, 24px);
-  margin-top: var(--s-3);
+  margin-bottom: var(--s-4);
 }
 
 .cx-swatch__chip {
-  height: 72px;
-  border: 1px solid var(--faint);
+  height: 56px;
+  border: 1px solid var(--stone);
 }
 
 .cx-swatch__name {
   display: block;
-  font-size: 12px;
-  letter-spacing: var(--ls);
-  text-transform: uppercase;
   margin-top: var(--s-2);
 }
 
 .cx-swatch__hex {
   display: block;
-  font-size: 13px;
-  font-style: italic;
-  letter-spacing: var(--ls-tight);
-  margin-top: 1px;
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--graphite);
+  margin-top: 2px;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: 'onum' 0;
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -427,12 +412,12 @@
 
 .cx-motion-demo {
   padding: var(--s-4) 0;
-  border-top: 1px solid var(--faint);
-  border-bottom: 1px solid var(--faint);
-  margin-top: var(--s-3);
+  border-top: 1px solid var(--stone);
+  border-bottom: 1px solid var(--stone);
 }
 
 .cx-motion-demo__link {
+  font-family: var(--font);
   font-size: 14px;
   letter-spacing: var(--ls);
   text-transform: uppercase;
@@ -456,49 +441,49 @@
 
 .cx-motion-demo__note {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   font-style: italic;
-  letter-spacing: var(--ls-tight);
+  color: var(--graphite);
   margin-top: var(--s-3);
 }
 
 /* ═══════════════════════════════════════════════════════
    COMPONENT INVENTORY — §13
+   Specimens render in the site's own voice (Marist),
+   exactly as they appear in the wild.
    ═══════════════════════════════════════════════════════ */
 
 .cx-comp {
   padding: var(--s-4) 0;
-  border-top: 1px solid var(--faint);
+  border-top: 1px solid var(--stone);
 }
 
-.cx-comp:last-child { border-bottom: 1px solid var(--faint); }
+.cx-comp:last-child { border-bottom: 1px solid var(--stone); }
 
 .cx-comp__caption {
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   margin-bottom: var(--s-3);
+  text-transform: none;
+  letter-spacing: 0.04em;
 }
 
-/* Label */
 .cx-ex-label {
+  font-family: var(--font);
   font-size: 14px;
   letter-spacing: var(--ls);
   text-transform: uppercase;
 }
 
-/* Rule */
 .cx-ex-rule {
   border: none;
-  border-top: 1px solid var(--faint);
+  border-top: 1px solid var(--stone);
   margin: 0;
 }
 
-/* Meta row */
 .cx-ex-meta {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  font-family: var(--font);
 }
 
 .cx-ex-meta__label {
@@ -513,7 +498,8 @@
   letter-spacing: var(--ls-tight);
 }
 
-/* Caption stack */
+.cx-ex-stack { font-family: var(--font); }
+
 .cx-ex-stack__name {
   display: block;
   font-size: 14px;
@@ -538,8 +524,8 @@
   line-height: 1;
 }
 
-/* Text link */
 .cx-ex-link {
+  font-family: var(--font);
   font-size: 14px;
   letter-spacing: var(--ls);
   text-transform: uppercase;
@@ -551,15 +537,15 @@
 
 .cx-ex-link:hover { opacity: 0.5; }
 
-/* Index row */
 .cx-ex-index {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: var(--s-4);
   padding: var(--s-3) 0;
-  border-top: 1px solid var(--faint);
-  border-bottom: 1px solid var(--faint);
+  border-top: 1px solid var(--stone);
+  border-bottom: 1px solid var(--stone);
+  font-family: var(--font);
   transition: opacity 0.35s ease-out;
 }
 
@@ -579,7 +565,7 @@
 }
 
 /* ═══════════════════════════════════════════════════════
-   PLAIN RULED LIST — checklists, never-do — §17, §18
+   RULED LISTS — §17, §18
    ═══════════════════════════════════════════════════════ */
 
 .cx-list {
@@ -589,50 +575,38 @@
 }
 
 .cx-list li {
-  padding: var(--s-3) 0;
-  border-top: 1px solid var(--faint);
-  font-size: 16px;
-  line-height: 1.45;
-  letter-spacing: var(--ls-tight);
+  padding: 13px 0;
+  border-top: 1px solid var(--stone);
+  font-size: 15.5px;
+  line-height: 1.5;
 }
 
-.cx-list li:last-child { border-bottom: 1px solid var(--faint); }
+.cx-list li:last-child { border-bottom: 1px solid var(--stone); }
 
-.cx-list strong {
-  font-weight: 400;
-  font-style: normal;
+.cx-list strong { font-weight: 700; font-style: normal; }
+
+.cx-list em {
+  font-style: italic;
+  color: var(--graphite);
 }
-
-.cx-list em { font-style: italic; }
 
 /* ═══════════════════════════════════════════════════════
    COLOPHON
    ═══════════════════════════════════════════════════════ */
 
 .cx-colophon {
-  max-width: var(--frame);
-  margin: 0 auto;
-  padding: clamp(72px, 9vw, 128px) var(--side) clamp(96px, 12vw, 160px);
-  border-top: 1px solid var(--faint);
-  text-align: center;
+  border-top: 1px solid var(--stone);
+  padding-top: clamp(48px, 6vw, 80px);
+  padding-bottom: clamp(96px, 13vw, 176px);
 }
 
 .cx-colophon p {
-  font-size: 14px;
+  font-size: 15px;
   font-style: italic;
-  letter-spacing: var(--ls-tight);
   line-height: 1.7;
-  max-width: 480px;
-  margin: 0 auto;
-}
-
-.cx-colophon .cx-colophon__mark {
-  display: block;
-  font-style: normal;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: var(--s-3);
+  color: var(--graphite);
+  max-width: 32em;
+  margin: 0;
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -654,21 +628,24 @@
 }
 
 /* ═══════════════════════════════════════════════════════
-   RESPONSIVE — one breakpoint, same as the rest of the site
+   RESPONSIVE — one breakpoint, same as the site
    ═══════════════════════════════════════════════════════ */
 
 @media (max-width: 1024px) {
-  .cx-cover {
-    padding-top: clamp(140px, 24vh, 220px);
+  .cx { --edge: var(--side); }
+
+  .cx-band {
+    grid-template-columns: 1fr;
+    row-gap: var(--s-4);
   }
+
+  .cx-cover { padding-top: clamp(120px, 20vh, 180px); }
+
+  .cx-cover__rail { padding-top: 0; }
+
+  .cx-preamble__body { grid-column: 1; }
 
   .cx-toc__list { columns: 1; }
-
-  .cx-section__inner {
-    grid-template-columns: 1fr;
-    row-gap: var(--s-5);
-    padding: 48px 0 64px;
-  }
 
   .cx-section__head {
     position: static;
@@ -678,17 +655,21 @@
   }
 
   .cx-section__num { margin-bottom: 0; }
-  .cx-section__title { font-size: 22px; }
+
+  .cx-section > .cx-band {
+    padding-top: var(--s-5);
+    padding-bottom: var(--s-6);
+  }
+
+  .cx-lead { font-size: 21px; }
 
   .cx-spec__row,
   .cx-type__row,
   .cx-space__row {
-    grid-template-columns: 120px 1fr;
+    grid-template-columns: 104px 1fr;
   }
 
   .cx-swatches { grid-template-columns: repeat(2, 1fr); }
-
-  .cx-grid-demo__row--4 { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -715,8 +696,6 @@
   }
 
   .cx-section__head { position: static; }
-
   .cx-section { break-inside: avoid-page; }
-
   .cx-cover { padding-top: 30vh; }
 }
