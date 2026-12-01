@@ -1,10 +1,10 @@
-# Design system v0.7 — mandatory
+# Design system v0.8 — mandatory
 Quiet interface. Intentional composition. Soft motion.
 References: PORTO ROCHA (editorial sophistication), Koto (precision), Polar (immersive interaction).
 - Geist regular/medium; Geist Mono for metadata. Desktop/mobile sizes: display 48/32, H1 32/28, H2 24/22, H3 20/18, body 16, UI 14, mono 12. No oversized manifesto titles.
 - Strictly achromatic palette: white #FFFFFF, gray 50 #F5F5F5, 100 #EBEBEB, 200 #D9D9D9, 400 #A3A3A3, 500 #737373, 700 #404040, 900 #171717, black #000000. No accent or tinted grays. White dominates; project artwork supplies color. Rectangles only; radii 0, 2, 4 px. No circles, pills, gratuitous shadows or gradients.
 - Shared alignment: desktop 12 columns / 48 px margins / 16 px gutters; tablet 8 / 32 / 16; mobile 4 / 16 / 8. Controlled asymmetry on the grid.
-- **Mandatory equal padding:** every framed component has identical padding on all four sides, including nested frames. Use a single padding value; never unequal horizontal/vertical insets. Badge 4, small button 8, button 12, card/menu 16, content frame 24, panel 32 px. Page margins and unframed section rhythm are separate.
+- **Mandatory equal padding:** every framed component has identical padding on all four sides, including nested frames. Use a single padding value; never unequal horizontal/vertical insets. Badge 4, small button 8, button 12, card 16, compact menu 8, content frame 24, panel 32 px. Page margins and unframed section rhythm are separate.
 - Intentional imagery: narrative purpose, deliberate crop and sequence; ratios 16:9, 4:3, 3:4, 1:1. No filler.
 - Motion: hover 200 ms, state 250 ms, reveal 450 ms, project 600 ms; gentle easing, no bounce, aggressive zoom or scroll hijacking. Keyboard navigation, visible focus, reduced motion, manual story controls.
 - Import shared global CSS through BaseLayout. Use ds-shell, ds-grid, ds-frame and component primitives. Do not override tokens with arbitrary values.
@@ -15,3 +15,5 @@ References: PORTO ROCHA (editorial sophistication), Koto (precision), Polar (imm
 - Never expose platform-native popup styling, blue selection, default search decorations or OS-specific control icons in portfolio UI. Use shared custom select with accessible keyboard navigation, monochrome focus and selection, rectangular geometry, equal padding and text-only affordances. Native semantics remain wherever they do not compromise visual consistency.
 
 - No interface icons, arrows, chevrons, checkmarks or decorative symbols. Use text labels, typographic contrast and underlining. Prefer unframed editorial navigation, filters and project media. Only retain containers when function requires them. Precision is an execution criterion, not visible brand copy.
+
+- Compact dropdowns and selects: 8 px uniform panel inset, 8 px uniform option inset, 4 px row gap. Do not stack large container and row padding.
