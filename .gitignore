@@ -1,4 +1,8 @@
 node_modules/
-package.json
-package-lock.json
-test-results/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log

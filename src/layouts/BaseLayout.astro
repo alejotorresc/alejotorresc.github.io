@@ -1,0 +1,15 @@
+---
+import DocumentHead from '@/components/seo/DocumentHead.astro';
+import { site } from '@/config/site';
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+const { title = site.title, description, noindex = false } = Astro.props;
+---
+<!doctype html>
+<html lang={site.lang}>
+  <head><DocumentHead title={title} description={description} noindex={noindex} /></head>
+  <body><slot /></body>
+</html>
