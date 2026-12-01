@@ -80,3 +80,10 @@ button,input,textarea{-webkit-appearance:none;appearance:none}
 
 /* Three editorial type levels. */
 h1,h2,h3{font-weight:400;letter-spacing:0}h1{line-height:1.2}h2,h3{line-height:1.5}.ds-nav a,.ds-button,.ds-link,.ds-dropdown-panel a,.ds-dropdown summary.ds-button,.ds-select .ds-select-trigger,.ds-select-options [role=option],.ds-input{font-size:16px;font-weight:400}.ds-select-action{font-size:12px}
+
+/* Square is the minimum control geometry. */
+.ds-button{line-height:1.5;min-inline-size:calc(1.5em + 2 * var(--inset));min-block-size:calc(1.5em + 2 * var(--inset));white-space:nowrap}
+.ds-button[data-size=small]{--inset:var(--space-2)}
+.ds-button[data-shape=square]{aspect-ratio:1;inline-size:calc(1.5em + 2 * var(--inset));padding:var(--inset)}
+.ds-dropdown summary.ds-button{line-height:1.5}
+.ds-select .ds-select-trigger{min-inline-size:44px}
