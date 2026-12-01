@@ -20,7 +20,15 @@ const projects = [
  <nav class="dock" aria-label="Main navigation"><a href="/" aria-current="page">Alejandro Torres</a><button id="menu-toggle" aria-expanded="false" aria-controls="home-menu">Menu</button></nav>
  <span class="index" id="project-index">01 / 04</span>
  </div>
- <div class="menu" id="home-menu" hidden><div class="menu-head"><span>INDEX</span><button id="close-menu" aria-label="Close menu">Close</button></div><div class="menu-list">{projects.map((p,i)=><button data-menu-project={i}><span>0{i+1}</span>{p.title}</button>)}</div><a class="guide-link" href="/style-guide/">Style guide</a></div>
+ <div class="menu-backdrop" id="menu-backdrop" aria-hidden="true"></div>
+ <div class="menu modular-menu" id="home-menu" role="dialog" aria-modal="true" aria-label="Portfolio menu" inert aria-hidden="true">
+ <div class="module menu-head"><span>Alejandro Torres</span><button id="close-menu">Close</button></div>
+ <div class="module visual-module" aria-hidden="true"><div class="visual-grid">{Array.from({length:9},(_,i)=><span class:list={['visual-cell',{'filled':[0,1,3,4,8].includes(i)}]} />)}</div></div>
+ <div class="module profile-module"><span class="module-meta">ABOUT</span><p>Alejandro Torres<br/>Creative direction<br/>Guatemala</p></div>
+ <button class="module square-module" id="menu-work">Work</button>
+ <a class="module square-module guide-link" href="/style-guide/">Style guide</a>
+ <div class="module work-module" id="menu-work-list"><span class="module-meta">SELECTED WORK</span><div class="menu-list">{projects.map((p,i)=><button data-menu-project={i}><span>0{i+1}</span>{p.title}</button>)}</div></div>
+ </div>
  </div>
  </div>
 </main>
@@ -30,6 +38,26 @@ const projects = [
 .transport button{background:transparent;text-decoration:underline;text-underline-offset:4px;font-weight:400}.transport button:hover{background:transparent;color:white;opacity:.7}.dock{background:#171717;gap:8px;padding:8px}.dock a,.dock button{font-weight:400}.menu-list button{grid-template-columns:24px 1fr;background:transparent}.menu-list button:hover,.menu-head button:hover{background:transparent;text-decoration:underline;text-underline-offset:4px}.menu-head button{font-weight:400}.guide-link{text-underline-offset:4px}.sheet strong{font-size:clamp(24px,4vw,48px)}
 .project-info h1{font-size:var(--h1);letter-spacing:0}.project-info p:not(.preview-label),.transport button,.dock a,.dock button,.menu-list button,.guide-link{font-size:16px;font-weight:400}.sheet strong{font-size:var(--h1);font-weight:400;letter-spacing:0}
 .transport button,.dock button,.menu-head button{line-height:1.5;min-inline-size:calc(1.5em + 24px);white-space:nowrap}
+
+.menu-backdrop{position:fixed;inset:0;z-index:5;background:rgb(0 0 0 / 0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);opacity:0;visibility:hidden;transition:opacity 450ms var(--ease-soft),backdrop-filter 450ms var(--ease-soft),background 450ms var(--ease-soft),visibility 450ms;pointer-events:none}
+.stage[data-menu-open] .menu-backdrop{opacity:1;visibility:visible;background:rgb(0 0 0 / .38);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);pointer-events:auto}
+.modular-menu{position:fixed;inset:var(--page-margin) var(--page-margin) auto auto;transform:translateY(-8px);width:min(640px,calc(100% - 2 * var(--page-margin)));max-height:calc(100dvh - 2 * var(--page-margin));overflow:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gutter);padding:0;background:transparent;color:white;z-index:6;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 350ms var(--ease-soft),transform 350ms var(--ease-soft),visibility 350ms}
+.stage[data-menu-open] .modular-menu{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.modular-menu .module{background:#171717;color:white;padding:16px;border-radius:var(--radius);min-width:0;margin:0}
+.modular-menu .menu-head{grid-column:1/-1;display:flex;font:400 16px/1.5 var(--sans);padding:8px;gap:8px}
+.modular-menu .menu-head button{padding:8px;min-inline-size:40px}
+.visual-module{grid-column:1/3;aspect-ratio:2/1;display:grid;place-items:center}
+.visual-grid{width: min(100%,100px);aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.visual-cell{background:#404040}.visual-cell.filled{background:#f5f5f5}
+.profile-module{grid-column:3/5;grid-row:2/4;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.profile-module p{font:400 16px/1.5 var(--sans);margin:0}
+.module-meta{font:400 12px/1.2 var(--mono);color:#a3a3a3}
+.modular-menu .square-module{aspect-ratio:1;display:grid;place-items:center;text-align:center;font:400 16px/1.5 var(--sans);text-decoration:none}
+.modular-menu .square-module:hover{background:#404040}
+.work-module{grid-column:1/-1}.modular-menu .menu-list{margin:8px 0 0;gap:0}.modular-menu .menu-list button{padding:8px;grid-template-columns:24px 1fr;border-radius:0;border-top:1px solid #404040;font:400 16px/1.5 var(--sans)}
+.modular-menu .menu-list button span{font:400 12px/2 var(--mono);color:#a3a3a3}
+@media(max-width:599px){.modular-menu{gap:8px}.modular-menu .module{padding:8px}.modular-menu .square-module{font-size:14px}.profile-module p{font-size:16px}.visual-grid{width:64px}}
+@media(prefers-reduced-motion:reduce){.menu-backdrop,.modular-menu{transition:none}}
 </style>
 <script>
 const scenes=Array.from(document.querySelectorAll<HTMLElement>('[data-scene]'));
@@ -40,20 +68,27 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const playback=document.querySelector<HTMLButtonElement>('#playback')!;
 const menu=document.querySelector<HTMLElement>('#home-menu')!;
 const toggle=document.querySelector<HTMLButtonElement>('#menu-toggle')!;
+const stage=document.querySelector<HTMLElement>('.stage')!;
+const backdrop=document.querySelector<HTMLElement>('#menu-backdrop')!;
+const backgroundControls=Array.from(document.querySelectorAll<HTMLElement>('.chapters,.project-info,.bottom'));
+let menuOpen=false,resumeAfterMenu=false;
 let active=0,elapsed=0,last=0,playing=!reduced.matches;
 function paint(){chapters.forEach((b,i)=>{b.setAttribute('aria-current',String(i===active));b.style.setProperty('--fill',i<active?'100%':i===active?(playing?elapsed/70:100)+'%':'0%')});}
 function show(i:number){active=(i+scenes.length)%scenes.length;elapsed=0;last=0;scenes.forEach((s,j)=>s.setAttribute('aria-hidden',String(j!==active)));document.querySelector('#project-title')!.textContent=titles[active];document.querySelector('#project-category')!.textContent=categories[active];document.querySelector('#project-index')!.textContent='0'+(active+1)+' / 04';paint();}
 function setPlaying(value:boolean){playing=value;last=0;playback.textContent=value?'Pause':'Play';playback.setAttribute('aria-label',value?'Pause slideshow':'Play slideshow');paint();}
-function tick(t:number){if(playing&&!document.hidden&&menu.hidden){if(last)elapsed+=Math.min(t-last,100);if(elapsed>=7000)show(active+1);last=t;paint();}else last=0;requestAnimationFrame(tick);}
+function tick(t:number){if(playing&&!document.hidden&&!menuOpen){if(last)elapsed+=Math.min(t-last,100);if(elapsed>=7000)show(active+1);last=t;paint();}else last=0;requestAnimationFrame(tick);}
 function choose(i:number){setPlaying(false);show(i);}
-function setMenu(open:boolean){menu.hidden=!open;toggle.setAttribute('aria-expanded',String(open));if(open){setPlaying(false);menu.querySelector('button')?.focus();}else toggle.focus();}
+function setMenu(open:boolean){if(open===menuOpen)return;menuOpen=open;stage.toggleAttribute('data-menu-open',open);menu.inert=!open;menu.setAttribute('aria-hidden',String(!open));toggle.setAttribute('aria-expanded',String(open));if(open){resumeAfterMenu=playing;setPlaying(false);backgroundControls.forEach(el=>el.inert=true);menu.querySelector('button')?.focus();}else{backgroundControls.forEach(el=>el.inert=false);toggle.focus();if(resumeAfterMenu)setPlaying(true);}}
+backdrop.addEventListener('click',()=>setMenu(false));
+document.querySelector('#menu-work')?.addEventListener('click',()=>menu.querySelector<HTMLButtonElement>('[data-menu-project]')?.focus());
+menu.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const items=Array.from(menu.querySelectorAll<HTMLElement>('button,a[href]'));const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
 chapters.forEach((b,i)=>b.addEventListener('click',()=>choose(i)));
 document.querySelector('#previous')!.addEventListener('click',()=>choose(active-1));
 document.querySelector('#following')!.addEventListener('click',()=>choose(active+1));
 playback.addEventListener('click',()=>setPlaying(!playing));
-toggle.addEventListener('click',()=>setMenu(menu.hidden));
+toggle.addEventListener('click',()=>setMenu(!menuOpen));
 document.querySelector('#close-menu')!.addEventListener('click',()=>setMenu(false));
-document.querySelectorAll<HTMLButtonElement>('[data-menu-project]').forEach(b=>b.addEventListener('click',()=>{choose(Number(b.dataset.menuProject));setMenu(false);}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden)setMenu(false);else if(menu.hidden&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();choose(active+(e.key==='ArrowRight'?1:-1));}});
+document.querySelectorAll<HTMLButtonElement>('[data-menu-project]').forEach(b=>b.addEventListener('click',()=>{resumeAfterMenu=false;choose(Number(b.dataset.menuProject));setMenu(false);}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen)setMenu(false);else if(!menuOpen&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();choose(active+(e.key==='ArrowRight'?1:-1));}});
 reduced.addEventListener('change',e=>{if(e.matches)setPlaying(false);});setPlaying(playing);show(0);requestAnimationFrame(tick);
 </script>
