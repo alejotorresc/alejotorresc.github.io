@@ -1,4 +1,4 @@
-# Design system v0.6 — mandatory
+# Design system v0.7 — mandatory
 Quiet interface. Intentional composition. Soft motion.
 References: PORTO ROCHA (editorial sophistication), Koto (precision), Polar (immersive interaction).
 - Geist regular/medium; Geist Mono for metadata. Desktop/mobile sizes: display 48/32, H1 32/28, H2 24/22, H3 20/18, body 16, UI 14, mono 12. No oversized manifesto titles.
@@ -12,4 +12,6 @@ References: PORTO ROCHA (editorial sophistication), Koto (precision), Polar (imm
 
 - UI primitives: navigation, primary/secondary/outline/ghost buttons, links, disclosure dropdowns, segmented controls, inputs and dividers. Use native keyboard behavior and visible focus. Avoid unnecessary controls.
 
-- Never expose platform-native popup styling, blue selection, default search decorations or OS-specific control icons in portfolio UI. Use shared custom select with accessible keyboard navigation, monochrome focus and selection, rectangular geometry, equal padding and inline SVG icons. Native semantics remain wherever they do not compromise visual consistency.
+- Never expose platform-native popup styling, blue selection, default search decorations or OS-specific control icons in portfolio UI. Use shared custom select with accessible keyboard navigation, monochrome focus and selection, rectangular geometry, equal padding and text-only affordances. Native semantics remain wherever they do not compromise visual consistency.
+
+- No interface icons, arrows, chevrons, checkmarks or decorative symbols. Use text labels, typographic contrast and underlining. Prefer unframed editorial navigation, filters and project media. Only retain containers when function requires them. Precision is an execution criterion, not visible brand copy.

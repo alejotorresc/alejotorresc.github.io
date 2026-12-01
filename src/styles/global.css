@@ -46,3 +46,27 @@ button,input,textarea{-webkit-appearance:none;appearance:none}
 .ds-select-options [role=option]{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border-radius:2px;cursor:pointer;color:var(--ink)}
 .ds-select-options [data-active]{background:var(--gray-100)}.ds-select-options [aria-selected=true]{background:var(--ink);color:white}.ds-select-options [role=option] svg{visibility:hidden}.ds-select-options [aria-selected=true] svg{visibility:visible}
 ::selection{background:var(--ink);color:var(--white)}
+
+/* Editorial interaction: typography rather than iconography. */
+.ds-nav{border:0;border-radius:0;padding:0;gap:24px}
+.ds-nav-links{gap:24px}.ds-nav a{font-weight:400}
+.ds-nav a[aria-current]{font-weight:400;text-decoration:underline;text-underline-offset:4px}
+.ds-link{font-weight:400;text-decoration-thickness:1px}
+.ds-button{font-weight:400}
+.ds-button[data-variant=secondary],.ds-button[data-variant=ghost],.ds-button[data-variant=outline]{background:transparent;color:var(--ink);box-shadow:none}
+.ds-button[data-variant=secondary]:hover,.ds-button[data-variant=ghost]:hover,.ds-button[data-variant=outline]:hover{background:transparent;text-decoration:underline;text-underline-offset:4px}
+.ds-button:disabled{background:transparent;color:var(--gray-500);text-decoration:none}
+.ds-segmented{background:transparent;padding:0;gap:16px}
+.ds-segmented .ds-button{background:transparent;color:var(--muted);padding:8px;font-weight:400}
+.ds-segmented .ds-button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.ds-segmented .ds-button[aria-pressed=false]:hover{background:transparent;color:var(--ink)}
+.ds-dropdown summary.ds-button{background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.ds-dropdown-panel{border:0;border-top:1px solid var(--line);border-radius:0;padding:16px;gap:4px}
+.ds-dropdown-panel a:hover{background:transparent;text-decoration:underline;text-underline-offset:4px}
+.ds-select .ds-select-trigger,.ds-input{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:12px;font:400 14px/1.4 var(--sans)}
+.ds-select-action{color:var(--muted);font-size:12px}
+.ds-select-options{border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);border-radius:0;padding:8px;gap:4px}
+.ds-select-options [role=option]{border-radius:0;background:transparent;color:var(--muted)}
+.ds-select-options [aria-selected=true]{background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.ds-select-options [data-active]{background:var(--gray-50);color:var(--ink)}
+.ds-badge{background:transparent;padding:4px;color:var(--muted)}
