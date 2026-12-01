@@ -15,7 +15,7 @@ const slides = ['Selected work','Brand identities','Digital experiences','Creati
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"/>
 </head>
 <body>
-<header><a href="/">AT / Portfolio</a><span>DESIGN SYSTEM — V.10</span></header>
+<header><a href="/">AT / Portfolio</a><span>DESIGN SYSTEM — V.11</span></header>
 <main>
 <p class="mono">01 / DIRECTION</p><h1>Style guide</h1><p class="intro">Quiet interface. Intentional composition. Soft motion. The work comes first.</p>
 <section><h2>02 / Typography</h2><div class="type">Creative direction.</div><p>Geist — Regular</p><p class="mono">GEIST MONO / 01 — INDEX, DATE, CATEGORY</p><div class="scale">{[['Title','32 / 28'],['Text / UI','16 / 16'],['Metadata','12 / 12']].map(([label,size])=><div><span>{label}</span><span class="mono">{size} PX</span></div>)}</div></section>
@@ -32,7 +32,7 @@ const slides = ['Selected work','Brand identities','Digital experiences','Creati
 <div class="ui-example"><h3>Badges & divider</h3><div class="ui-row"><Badge>Branding</Badge><Badge>2026</Badge><Badge>Selected work</Badge></div><hr class="ds-divider"/></div>
 <div id="editorial"><h3>Editorial components</h3></div><div id="projects"></div><h3>Segmented control & project cards</h3><Card><h3>Shared component primitives</h3><p>Equal padding on every side.</p><Badge>4 PX</Badge> <Button size="small">8 px</Button> <Button>12 px</Button></Card><div class="filters ds-segmented" role="group" aria-label="Project filters">{['All','Branding','Digital','Campaigns'].map((f,i)=><button class="filter ds-frame ds-button" data-size="small" aria-pressed={i===0?'true':'false'}>{f}</button>)}</div><div class="project-grid">{['Branding','Digital','Campaigns'].map((f,i)=><article class="editorial-project" data-category={f}><div class={'art art-'+i}>0{i+1}</div><h3>{f} study</h3><Badge>{f}</Badge> <span class="mono">2026 / PLACEHOLDER</span></article>)}</div></section>
 <section><h2>08 / Immersive stories</h2><p>Homepage concept. Select a story, use arrow keys or play the sequence. Artwork is illustrative, not portfolio work.</p><div class="story" tabindex="0" role="region" aria-label="Featured project stories"><div class="story-index">{slides.map((s,i)=><button data-slide={i} aria-label={'Story '+(i+1)+': '+s} aria-current={i===0?'true':'false'}><span class="track"></span>0{i+1}</button>)}</div><div class="story-content"><p class="mono" id="story-count">01 / FEATURED WORK</p><div id="story-title" aria-live="polite">Selected work</div></div><div class="story-controls"><button id="prev" aria-label="Previous story">Previous</button><button id="play" aria-pressed="false">Play</button><button id="next" aria-label="Next story">Next</button></div></div><p class="mono">MOTION / HOVER 200MS · STATE 250MS · REVEAL 450MS · PROJECT 600MS</p><p>Native scrolling, visible focus, manual navigation and reduced-motion support. No autoplay until requested. Use gentle easing, short fades and restrained movement; no bounce, aggressive zoom or scroll hijacking.</p></section>
-</main><footer>AT / DESIGN SYSTEM — V.10 / WORK IN PROGRESS</footer>
+</main><footer>AT / DESIGN SYSTEM — V.11 / WORK IN PROGRESS</footer>
 </body>
 </html>
 <style is:global>
@@ -60,6 +60,7 @@ button:not(.ds-button):not(.ds-select-trigger){padding:var(--space-3);transition
 .editorial-project{min-width:0}.editorial-project .art{border-radius:0}.editorial-project h3{font-size:16px;font-weight:400;margin:12px 0 4px}.story-controls button{background:transparent;text-decoration:underline;text-underline-offset:4px}.filter{text-transform:none;font-family:var(--sans)}.ui-example{margin-block:48px}
 h1,h2,h3,.type{font-weight:400;letter-spacing:0}h2,h3{font-size:16px;line-height:1.5}.scale>div:nth-child(1){font-size:var(--h1)}.scale>div:nth-child(2){font-size:16px}.scale>div:nth-child(3){font:12px var(--mono)}.ui-field{font-size:16px}.filter{font-size:16px}.art{font-size:16px}#story-title{font-weight:400}.story-controls button{font:400 16px var(--sans)}
 .story-controls button{line-height:1.5;min-inline-size:calc(1.5em + 24px);white-space:nowrap}
+.tag{display:inline-flex;align-items:center;justify-content:center;padding:var(--space-1);font:400 12px/1 var(--mono);border-radius:2px;min-inline-size:20px}
 </style>
 <script>
 document.querySelectorAll<HTMLDetailsElement>('.ds-dropdown').forEach(d=>{d.addEventListener('keydown',e=>{if(e.key==='Escape'){d.open=false;d.querySelector('summary')?.focus();}});d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>d.open=false));});
