@@ -1,7 +1,7 @@
-# Design system v0.8 — mandatory
+# Design system v0.9 — mandatory
 Quiet interface. Intentional composition. Soft motion.
 References: PORTO ROCHA (editorial sophistication), Koto (precision), Polar (immersive interaction).
-- Geist regular/medium; Geist Mono for metadata. Desktop/mobile sizes: display 48/32, H1 32/28, H2 24/22, H3 20/18, body 16, UI 14, mono 12. No oversized manifesto titles.
+- Three type levels only: title 32/28 px, text and UI 16 px, metadata 12 px. Geist Regular predominates; Geist Mono reserved for technical metadata, dates and indices. Establish hierarchy through spacing, position and contrast rather than extra sizes.
 - Strictly achromatic palette: white #FFFFFF, gray 50 #F5F5F5, 100 #EBEBEB, 200 #D9D9D9, 400 #A3A3A3, 500 #737373, 700 #404040, 900 #171717, black #000000. No accent or tinted grays. White dominates; project artwork supplies color. Rectangles only; radii 0, 2, 4 px. No circles, pills, gratuitous shadows or gradients.
 - Shared alignment: desktop 12 columns / 48 px margins / 16 px gutters; tablet 8 / 32 / 16; mobile 4 / 16 / 8. Controlled asymmetry on the grid.
 - **Mandatory equal padding:** every framed component has identical padding on all four sides, including nested frames. Use a single padding value; never unequal horizontal/vertical insets. Badge 4, small button 8, button 12, card 16, compact menu 8, content frame 24, panel 32 px. Page margins and unframed section rhythm are separate.
