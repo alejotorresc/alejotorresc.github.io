@@ -30,3 +30,19 @@ a{color:inherit}h1,h2,h3{font-weight:500;line-height:1.25;letter-spacing:-.02em}
 .ds-segmented{display:flex;flex-wrap:wrap;gap:4px;background:var(--gray-50);padding:8px;border-radius:var(--radius)}
 .ds-segmented .ds-button[aria-pressed=false]{background:transparent;color:var(--ink)}.ds-segmented .ds-button[aria-pressed=false]:hover{background:var(--gray-100)}
 .ds-divider{border:0;border-top:1px solid var(--line);margin:24px 0}
+
+/* Platform-independent form controls */
+:root{color-scheme:light}
+button,input,textarea,select{font-family:var(--sans);accent-color:var(--ink)}
+button,input,textarea{-webkit-appearance:none;appearance:none}
+.ds-input{min-height:44px;outline:none;transition:border-color var(--motion-hover) var(--ease-soft)}
+.ds-input::placeholder{color:var(--gray-500);opacity:1}
+.ds-input::-webkit-search-cancel-button,.ds-input::-webkit-search-decoration{appearance:none;display:none}
+.ds-input:focus-visible,.ds-select-trigger:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-color:var(--ink)}
+.ds-select{display:grid;gap:8px;position:relative;font-size:14px;min-width:180px}
+.ds-select .ds-select-trigger{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px;min-height:44px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);color:var(--ink);font:400 14px/1.4 var(--sans);text-align:left;cursor:pointer}
+.ds-select-trigger svg{flex:none;transition:transform var(--motion-state) var(--ease-soft)}.ds-select-trigger[aria-expanded=true] svg{transform:rotate(180deg)}
+.ds-select-options{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:20;display:grid;gap:4px;padding:8px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
+.ds-select-options [role=option]{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border-radius:2px;cursor:pointer;color:var(--ink)}
+.ds-select-options [data-active]{background:var(--gray-100)}.ds-select-options [aria-selected=true]{background:var(--ink);color:white}.ds-select-options [role=option] svg{visibility:hidden}.ds-select-options [aria-selected=true] svg{visibility:visible}
+::selection{background:var(--ink);color:var(--white)}
