@@ -1,4 +1,4 @@
-# Design system v0.9 — mandatory
+# Design system v0.10 — mandatory
 Quiet interface. Intentional composition. Soft motion.
 References: PORTO ROCHA (editorial sophistication), Koto (precision), Polar (immersive interaction).
 - Three type levels only: title 32/28 px, text and UI 16 px, metadata 12 px. Geist Regular predominates; Geist Mono reserved for technical metadata, dates and indices. Establish hierarchy through spacing, position and contrast rather than extra sizes.
@@ -17,3 +17,5 @@ References: PORTO ROCHA (editorial sophistication), Koto (precision), Polar (imm
 - No interface icons, arrows, chevrons, checkmarks or decorative symbols. Use text labels, typographic contrast and underlining. Prefer unframed editorial navigation, filters and project media. Only retain containers when function requires them. Precision is an execution criterion, not visible brand copy.
 
 - Compact dropdowns and selects: 8 px uniform panel inset, 8 px uniform option inset, 4 px row gap. Do not stack large container and row padding.
+
+- Square-first geometry: compact buttons have a minimum width equal to their height (line-height plus twice the uniform inset). Wider labels extend horizontally; never use vertically elongated buttons. Explicit square controls use aspect-ratio 1:1.
