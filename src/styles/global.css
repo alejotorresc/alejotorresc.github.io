@@ -77,3 +77,6 @@ button,input,textarea{-webkit-appearance:none;appearance:none}
 .ds-select-options{padding:var(--space-2);gap:var(--space-1)}
 .ds-select-options [role=option]{padding:var(--space-2);font:400 14px/1.4 var(--sans)}
 .ds-dropdown summary.ds-button{--inset:var(--space-2);padding:var(--space-2);font:400 14px/1.4 var(--sans)}
+
+/* Three editorial type levels. */
+h1,h2,h3{font-weight:400;letter-spacing:0}h1{line-height:1.2}h2,h3{line-height:1.5}.ds-nav a,.ds-button,.ds-link,.ds-dropdown-panel a,.ds-dropdown summary.ds-button,.ds-select .ds-select-trigger,.ds-select-options [role=option],.ds-input{font-size:16px;font-weight:400}.ds-select-action{font-size:12px}
