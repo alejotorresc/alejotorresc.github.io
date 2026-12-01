@@ -1,5 +1,5 @@
 ---
-interface Props { size?: 'small' | 'standard'; type?: 'button' | 'submit'; }
-const {size='standard',type='button'}=Astro.props;
+interface Props { size?: 'small' | 'standard'; type?: 'button' | 'submit'; variant?: 'primary' | 'secondary' | 'outline' | 'ghost'; disabled?: boolean; }
+const {size='standard',type='button',variant='primary',disabled=false}=Astro.props;
 ---
-<button class="ds-frame ds-button" data-size={size} type={type}><slot /></button>
+<button class="ds-frame ds-button" data-size={size} data-variant={variant} type={type} disabled={disabled}><slot /></button>
