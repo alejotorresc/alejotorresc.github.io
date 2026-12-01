@@ -1,0 +1,49 @@
+---
+const colors = [['Ink','#151515'],['Paper','#F3F1EA'],['White','#FFFFFF'],['Muted','#77746E'],['Line','#D4D1C9'],['Acid (provisional)','#D8FF40']];
+const slides = ['Selected work','Brand identities','Digital experiences','Creative direction'];
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex"/>
+<title>Style guide — Alejandro Torres</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"/>
+</head>
+<body>
+<header><a href="/">AT / Portfolio</a><span>DESIGN SYSTEM — V.01</span></header>
+<main>
+<p class="mono">01 / DIRECTION</p><h1>Sophistication.<br/>Without excess.</h1><p class="intro">Editorial restraint, graphic precision and immersive interaction. The work comes first.</p>
+<section><h2>02 / Typography</h2><div class="type">Creative direction.</div><p>Geist — Regular / Medium / Semibold</p><p class="mono">GEIST MONO / 01 — INDEX, DATE, CATEGORY</p></section>
+<section><h2>03 / Color</h2><div class="grid">{colors.map(([name,value])=><div><div class="swatch" style={'background:'+value}></div><p class="mono">{name} / {value}</p></div>)}</div><p>Palette is provisional. Project artwork supplies expressive color.</p></section>
+<section><h2>04 / Geometry</h2><div class="grid">{[0,2,4,6,8].map(r=><div><div class="shape" style={'border-radius:'+r+'px'}></div><p class="mono">{r} PX</p></div>)}</div><p>Rectangles only. No circular controls or pill-shaped labels. Default radius: 4px.</p><p class="mono">SPACING / 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96</p></section>
+<section><h2>05 / Components</h2><div class="filters" role="group" aria-label="Project filters">{['All','Branding','Digital','Campaigns'].map((f,i)=><button class="filter" aria-pressed={i===0?'true':'false'}>{f}</button>)}</div><div class="project-grid">{['Branding','Digital','Campaigns'].map((f,i)=><article data-category={f}><div class={'art art-'+i}>0{i+1}</div><h3>{f} study</h3><span class="tag">{f}</span> <span class="mono">2026 / PLACEHOLDER</span></article>)}</div></section>
+<section><h2>06 / Immersive stories</h2><p>Homepage concept. Select a story, use arrow keys or play the sequence. Artwork is illustrative, not portfolio work.</p><div class="story" tabindex="0" role="region" aria-label="Featured project stories"><div class="story-index">{slides.map((s,i)=><button data-slide={i} aria-label={'Story '+(i+1)+': '+s} aria-current={i===0?'true':'false'}><span class="track"></span>0{i+1}</button>)}</div><div class="story-content"><p class="mono" id="story-count">01 / FEATURED WORK</p><div id="story-title" aria-live="polite">Selected work</div></div><div class="story-controls"><button id="prev" aria-label="Previous story">←</button><button id="play" aria-pressed="false">Play</button><button id="next" aria-label="Next story">→</button></div></div><p class="mono">MOTION / HOVER 180–250MS · TRANSITION 350–650MS</p><p>Native scrolling, visible focus, manual navigation and reduced-motion support. No autoplay until requested.</p></section>
+</main><footer>AT / DESIGN SYSTEM — WORK IN PROGRESS</footer>
+</body>
+</html>
+<style is:global>
+:root{--ink:#151515;--paper:#F3F1EA;--muted:#77746E;--line:#D4D1C9;--acid:#D8FF40;--radius:4px;--sans:Geist,Arial,sans-serif;--mono:'Geist Mono',monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--sans)}header,footer{display:flex;justify-content:space-between;padding:24px clamp(20px,5vw,80px);font:12px var(--mono);gap:16px}a{color:inherit}main{max-width:1440px;margin:auto;padding:48px clamp(20px,5vw,80px)}h1{font-size:clamp(48px,9vw,128px);line-height:.95;letter-spacing:-.065em;font-weight:500;margin:32px 0}h2{font:500 14px var(--mono);text-transform:uppercase;margin:0 0 32px}h3{font-size:24px;font-weight:500;margin:12px 0}.intro{font-size:clamp(20px,3vw,36px);max-width:700px}section{border-top:1px solid var(--line);padding:48px 0}.mono,.tag{font:12px/1.5 var(--mono)}.type{font-size:clamp(40px,7vw,96px);letter-spacing:-.06em;line-height:1.1}.grid,.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px}.swatch,.shape{height:100px;border:1px solid var(--line);border-radius:var(--radius)}.shape{background:var(--ink)}button{font:500 13px var(--mono);border:0;border-radius:var(--radius);padding:12px 16px;cursor:pointer;background:#242424;color:#fff;transition:background .2s}button:focus-visible,.story:focus-visible{outline:2px solid #497200;outline-offset:4px}.filters{display:flex;flex-wrap:wrap;gap:4px;background:#151515;padding:6px;border-radius:8px;width:fit-content;margin-bottom:24px}.filter{background:transparent;color:#b0b0b0;text-transform:uppercase}.filter[aria-pressed=true]{background:#383838;color:#fff}.project-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.art{aspect-ratio:16/9;border-radius:8px;display:grid;place-items:center;font-size:64px;letter-spacing:-.08em;background:#d4d1c9}.art-1{background:#293c4d;color:white}.art-2{background:#333;color:white}.tag{display:inline-block;padding:6px 8px;background:#e4e1da;border-radius:2px;text-transform:uppercase}.story{min-height:clamp(360px,65vw,700px);background:#263c35;color:white;border-radius:8px;padding:clamp(16px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;transition:background .5s}.story-index{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.story-index button{background:transparent;text-align:left;padding:8px 0;color:#ddd}.track{display:block;height:2px;background:#ffffff55;margin-bottom:12px;position:relative}.track:after{content:'';display:block;height:100%;width:var(--progress,0%);background:white}.story-index button[aria-current=true]{color:white}.story-content{max-width:900px}#story-title{font-size:clamp(48px,10vw,140px);line-height:.95;letter-spacing:-.06em}.story-controls{display:flex;justify-content:center;gap:8px}.story-controls button{background:#151515;color:white}article[hidden]{display:none}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+<script>
+const filters = document.querySelectorAll<HTMLButtonElement>('.filter');
+filters.forEach(button=>button.addEventListener('click',()=>{filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));document.querySelectorAll<HTMLElement>('[data-category]').forEach(card=>card.hidden=button.textContent!=='All'&&card.dataset.category!==button.textContent);}));
+const stories=['Selected work','Brand identities','Digital experiences','Creative direction'];
+const backgrounds=['#263c35','#514638','#293c4d','#242424'];
+const story=document.querySelector<HTMLElement>('.story')!;
+const tabs=Array.from(document.querySelectorAll<HTMLButtonElement>('[data-slide]'));
+const play=document.querySelector<HTMLButtonElement>('#play')!;
+let active=0,elapsed=0,last=0,frame=0,playing=false;
+function paint(){tabs.forEach((b,i)=>{b.setAttribute('aria-current',String(i===active));b.style.setProperty('--progress',i<active?'100%':i===active?(playing?elapsed/60:100)+'%':'0%');});}
+function show(i:number){active=(i+stories.length)%stories.length;elapsed=0;last=0;story.style.background=backgrounds[active];document.querySelector('#story-title')!.textContent=stories[active];document.querySelector('#story-count')!.textContent='0'+(active+1)+' / FEATURED WORK';paint();}
+function tick(t:number){if(!playing)return;if(last)elapsed+=t-last;last=t;if(elapsed>=6000)show(active+1);paint();frame=requestAnimationFrame(tick);}
+function pause(){playing=false;cancelAnimationFrame(frame);play.textContent='Play';play.setAttribute('aria-pressed','false');paint();}
+play.addEventListener('click',()=>{if(playing){pause();return;}playing=true;last=0;elapsed=0;play.textContent='Pause';play.setAttribute('aria-pressed','true');frame=requestAnimationFrame(tick);});
+tabs.forEach((b,i)=>b.addEventListener('click',()=>{pause();show(i);}));
+document.querySelector('#prev')!.addEventListener('click',()=>{pause();show(active-1);});
+document.querySelector('#next')!.addEventListener('click',()=>{pause();show(active+1);});
+story.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pause();show(active+(e.key==='ArrowRight'?1:-1));}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{if(e.matches)pause();});
+show(0);
+</script>
