@@ -87,3 +87,6 @@ h1,h2,h3{font-weight:400;letter-spacing:0}h1{line-height:1.2}h2,h3{line-height:1
 .ds-button[data-shape=square]{aspect-ratio:1;inline-size:calc(1.5em + 2 * var(--inset));padding:var(--inset)}
 .ds-dropdown summary.ds-button{line-height:1.5}
 .ds-select .ds-select-trigger{min-inline-size:44px}
+
+/* Compact badge line box; equal insets on all sides. */
+.ds-badge{--inset:var(--space-1);display:inline-flex;align-items:center;justify-content:center;padding:var(--inset);font:400 12px/1 var(--mono);border-radius:2px;min-inline-size:calc(12px + 2 * var(--inset));white-space:nowrap}
