@@ -30,16 +30,44 @@
   });
  },true);
 
- // Cross-document fades use native navigation and never intercept modified clicks.
- let leaving=false;
+ // Prepare before first paint; reveal after DOM enhancements and font readiness.
+ // The timeout keeps content available if an asset or event fails.
+ const style=document.createElement('style');
+ style.textContent='html{background:#080808}html.page-entering body{opacity:0}html.page-ready body{transition:opacity 240ms cubic-bezier(.22,.68,0,1)}@media(prefers-reduced-motion:reduce){html.page-entering body{opacity:1}html.page-ready body{transition:none}}';
+ document.head.append(style);
+ const html=document.documentElement;
+ let leaving=false,exitAnimation=null,entered=false;
+ if(!reduced.matches)html.classList.add('page-entering');
+ function reveal(){
+  if(entered)return;
+  entered=true;
+  html.classList.add('page-ready');
+  html.classList.remove('page-entering');
+  setTimeout(()=>html.classList.remove('page-ready'),280);
+ }
+ const fallback=setTimeout(reveal,1500);
+ const ready=async()=>{
+  await Promise.race([document.fonts?.ready||Promise.resolve(),new Promise(resolve=>setTimeout(resolve,350))]);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{clearTimeout(fallback);reveal();}));
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
+
+ // Keep native navigation and modified clicks; only fade local page changes.
  document.addEventListener('click',event=>{
   const link=event.target.closest('a[href]');
   if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target||link.hasAttribute('download')||reduced.matches)return;
   const url=new URL(link.href,location.href);
-  if(url.origin!==location.origin||url.pathname===location.pathname||!/^\/(?:es\/)?(?:about\/|proyectos\/|style-guide\/)?$/.test(url.pathname))return;
+  if(url.origin!==location.origin||url.pathname===location.pathname||!/^\/(?:es(?:\/|$))?(?:about\/?|proyectos\/?|style-guide\/?)?$/.test(url.pathname))return;
   event.preventDefault();if(leaving)return;leaving=true;
-  const fade=document.body.animate([{opacity:1},{opacity:0}],{duration:180,easing:'ease-out',fill:'forwards'});
-  fade.finished.then(()=>location.assign(url.href),()=>location.assign(url.href));
+  let navigated=false;
+  const navigate=()=>{if(navigated)return;navigated=true;location.assign(url.href);};
+  setTimeout(navigate,240);
+  exitAnimation=document.body.animate([{opacity:1},{opacity:0}],{duration:160,easing:'ease-in',fill:'forwards'});
+  exitAnimation.finished.then(navigate,navigate);
  });
- addEventListener('pageshow',()=>{leaving=false;document.body.getAnimations().forEach(a=>a.cancel());if(!reduced.matches)document.body.animate([{opacity:0},{opacity:1}],{duration:400,easing:'cubic-bezier(.22,.68,0,1)'});});
+ addEventListener('pageshow',event=>{
+  leaving=false;
+  if(event.persisted){exitAnimation?.cancel();exitAnimation=null;clearTimeout(fallback);reveal();}
+ });
+ reduced.addEventListener('change',()=>{if(reduced.matches){clearTimeout(fallback);reveal();}});
 })();
