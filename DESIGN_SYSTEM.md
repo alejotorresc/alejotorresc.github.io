@@ -1,6 +1,14 @@
+# Dirección editorial autorizada — diciembre 2026
+
+El About adopta una narrativa personal basada en el CV: enfoque, práctica y recorrido. El ticker conecta enfoque y práctica. Tono sobrio; sin afirmaciones comerciales inventadas ni CTAs agresivos. IBM Plex Sans y Mono, fondo oscuro y espacio generoso.
+
+Inglés por defecto en las rutas principales; español en `/es/`. `public/assets/translations.js` contiene las traducciones editoriales. `src/lib/localize.js` genera HTML inglés estático; `site-language.js` traduce contenido dinámico y conserva enlaces locales. Nunca traducir nombres de proyectos o datos internos de filtros.
+
+Navegación mediante clic o teclado, con EN / ES dentro del menú. En móvil, cerrar ocupa exactamente el rectángulo de abrir. Objetivos táctiles de 44 px. Desplazamiento de secciones con aceleración y desaceleración, cancelable por el usuario y con compensación del encabezado. Cambios de página con fundido breve, sin ocultar contenido permanentemente. Respetar movimiento reducido en toda interacción.
+
 # Migración fiel del portafolio — diciembre 2026
 
-La petición explícita del autor de replicar Webflow prevalece para las cuatro rutas migradas. Su referencia vigente es `/style-guide/`: IBM Plex Sans y Mono, interfaz oscura y arte original. Se conservan exactamente estilos, espaciado y responsive de la versión publicada. El sistema anterior permanece abajo como referencia histórica para los componentes no utilizados en la réplica.
+La petición explícita del autor de replicar Webflow prevalece para las cuatro rutas migradas. Su referencia vigente es `/style-guide/`: IBM Plex Sans y Mono, interfaz oscura y arte original. La réplica publicada es la base; la dirección editorial y los ajustes posteriores autorizados arriba prevalecen. El sistema anterior permanece abajo como referencia histórica para los componentes no utilizados en la réplica.
 
 # Design system v0.11 — mandatory
 Quiet interface. Intentional composition. Soft motion.

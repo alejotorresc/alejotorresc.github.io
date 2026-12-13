@@ -33,3 +33,9 @@ Trabajar en `migrate-webflow-independent` conserva la versión anterior en `mast
 - Recursos de ejecución locales. Reglas y controles de movimiento reducido conservados y revisados en el código; no se simuló esa preferencia del sistema en navegador.
 
 La URL de Designer proporcionada exige autenticación. Esta réplica corresponde a la versión publicada accesible y no certifica cambios aún sin publicar en Designer.
+
+## Editorial and language update
+
+English is the default; `/es/` contains the complete Spanish site. EN / ES inside navigation retains the selected language. About follows the supplied CV, with the visual ticker between approach and practice. Public contact information remains limited to the existing portfolio email and LinkedIn.
+
+Maintain source Spanish in `src/migration`, authored translations in `public/assets/translations.js`, and shared motion in `navigation-motion.js` / `site-polish.js`. Both languages are built as static HTML. The project archive remains explicitly conceptual sample work.

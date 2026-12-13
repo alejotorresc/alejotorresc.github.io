@@ -1,0 +1,11 @@
+---
+import { localize } from '../../lib/localize.js';
+const sources = import.meta.glob('../../migration/*.html', {query:'?raw', import:'default', eager:true});
+export function getStaticPaths(){return ['index','about','proyectos','style-guide'].map(name=>({params:{page:name==='index'?undefined:name},props:{name}}));}
+const {name}=Astro.props;
+const head=String(sources[`../../migration/${name}-head.html`]).replace('https://alejandro-torres.com/','https://alejandro-torres.com/es/');
+const body=String(sources[`../../migration/${name}-body.html`]);
+const base=Astro.url.pathname.replace(/^\/es/,'')||'/';
+---
+<!doctype html>
+<html lang="es"><head><Fragment set:html={head}/><script is:inline type="module" src="/assets/site-language.js"></script><link rel="alternate" hreflang="en" href={new URL(base,Astro.site || Astro.url)}/><link rel="alternate" hreflang="es" href={new URL(Astro.url.pathname,Astro.site || Astro.url)}/></head><body><Fragment set:html={localize(body,'es')}/></body></html>
