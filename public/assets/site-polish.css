@@ -37,3 +37,8 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}
 
 /* Keep the signature as prominent as the dock when navigation is open. */
 .mobile-site-menu .mobile-menu-header .mobile-menu-brand{display:block;flex:none;color:#f2f2f2;font:400 21px/1.1 'IBM Plex Sans',sans-serif;letter-spacing:-1px;text-transform:none;opacity:1;visibility:visible}
+
+/* The original dock stays inside the dialog: signature and close remain one bar. */
+.mobile-site-menu>.hp-dock{z-index:100}
+.mobile-site-menu>.mobile-menu-close{z-index:101;border:0;background:transparent;box-shadow:none}
+.mobile-site-menu>.mobile-menu-close:hover{background:#242424}
