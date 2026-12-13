@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',()=>{const media=matchMedia('(max-width:800px)'),button=document.querySelector('.px-filter-trigger'),header=document.querySelector('.px-header');function position(){if(media.matches)header.append(button);else document.body.append(button)}position();media.addEventListener('change',position)});
