@@ -1,0 +1,1 @@
+.case-about summary{flex-wrap:wrap}.case-about-preview{display:block;flex:0 0 100%;font-size:13px;line-height:1.5;color:#888;margin-top:16px;font-weight:400}.case-about[open] .case-about-preview{display:none}.case-about[open] p{display:block}@media(max-width:800px){.case-about-preview{display:none}}

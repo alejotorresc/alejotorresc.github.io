@@ -1,0 +1,1 @@
+.hp-filter{display:flex;align-items:center;justify-content:center}.hp-dock{bottom:44px}@media(max-width:600px){.hp-dock{bottom:max(48px,calc(env(safe-area-inset-bottom) + 36px))}.hp-footer{padding-bottom:156px}.hp-hero-foot{padding-bottom:116px}}

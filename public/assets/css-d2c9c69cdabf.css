@@ -1,0 +1,10 @@
+
+@media(min-width:801px) and (prefers-reduced-motion:no-preference){
+.case-ending{background:#080808;z-index:2;padding:32px;top:0;bottom:112px;right:0;left:28%;box-sizing:border-box}
+.case-ending .case-next{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:40px;text-align:left;align-items:center}
+.case-ending .case-next strong{font-size:clamp(30px,3vw,52px);line-height:1.08;letter-spacing:-.035em}
+.case-ending .case-next small{font-size:10px;letter-spacing:.03em;margin-bottom:20px;color:#888}
+.case-next-description{font-size:clamp(18px,1.6vw,26px);line-height:1.3;max-width:22ch;margin-top:16px;color:#999}
+.case-next-cover{height:min(46vh,480px);aspect-ratio:auto;border-radius:4px}
+.case-ending>a{margin-top:40px;border-top:1px solid #292929;width:100%;font-size:10px;padding-top:20px}
+}
