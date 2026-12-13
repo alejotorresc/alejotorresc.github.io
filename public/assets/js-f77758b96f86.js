@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('[data-slide]').forEach(b=>b.setAttribute('aria-label','Mostrar proyecto '+b.querySelector('.hp-slide-name').textContent));});

@@ -1,3 +1,7 @@
+# Migración fiel del portafolio — diciembre 2026
+
+La petición explícita del autor de replicar Webflow prevalece para las cuatro rutas migradas. Su referencia vigente es `/style-guide/`: IBM Plex Sans y Mono, interfaz oscura y arte original. Se conservan exactamente estilos, espaciado y responsive de la versión publicada. El sistema anterior permanece abajo como referencia histórica para los componentes no utilizados en la réplica.
+
 # Design system v0.11 — mandatory
 Quiet interface. Intentional composition. Soft motion.
 References: PORTO ROCHA (editorial sophistication), Koto (precision), Polar (immersive interaction).

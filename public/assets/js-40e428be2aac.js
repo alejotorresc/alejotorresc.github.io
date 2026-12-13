@@ -1,0 +1,13 @@
+
+document.addEventListener('DOMContentLoaded',()=>{
+const menu=document.createElement('div');menu.className='mobile-site-menu';menu.tabIndex=-1;menu.hidden=true;menu.setAttribute('role','dialog');menu.setAttribute('aria-modal','true');menu.setAttribute('aria-label','Menú principal');
+menu.innerHTML='<header class="mobile-menu-header"><span class="mobile-menu-brand">alejandro.</span><button class="mobile-menu-close" type="button" aria-label="Cerrar menú">CERRAR <span aria-hidden="true">×</span></button></header><nav class="mobile-menu-links" aria-label="Navegación móvil"><a href="/">Inicio</a><a href="/proyectos">Proyectos</a><a href="mailto:contact@alejandro-torres.com">Contacto</a></nav><div class="mobile-menu-note">ALEJANDRO TORRES / DIRECCIÓN CREATIVA</div>';
+document.body.append(menu);let states=[],priorOverflow='',trigger=null,closing=false;
+const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+function close(){if(menu.hidden||closing)return;closing=true;const finish=()=>{menu.hidden=true;states.forEach(([el,inert])=>el.inert=inert);document.body.style.overflow=priorOverflow;trigger?.setAttribute('aria-expanded','false');trigger?.focus({preventScroll:true});closing=false};if(reduced.matches)finish();else menu.animate([{opacity:1},{opacity:0}],{duration:180,easing:'ease-out'}).finished.then(finish,finish)}
+function open(button){if(!menu.hidden)return;trigger=button;priorOverflow=document.body.style.overflow;states=[...document.body.children].filter(el=>el!==menu&&!['STYLE','SCRIPT'].includes(el.tagName)).map(el=>[el,el.inert]);states.forEach(([el])=>el.inert=true);menu.inert=false;menu.hidden=false;document.body.style.overflow='hidden';button.setAttribute('aria-expanded','true');if(!reduced.matches)menu.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});menu.focus({preventScroll:true})}
+document.addEventListener('click',e=>{const button=e.target.closest('.hp-expand-toggle');if(button&&matchMedia('(max-width:1366px), (pointer:coarse)').matches){e.preventDefault();e.stopImmediatePropagation();open(button)}},true);
+menu.querySelector('button').addEventListener('click',close);menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+document.addEventListener('keydown',e=>{if(menu.hidden)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close()}else if(e.key==='Tab'){e.stopImmediatePropagation();const items=[...menu.querySelectorAll('button,a')],first=items[0],last=items.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}},true);
+matchMedia('(max-width:1366px), (pointer:coarse)').addEventListener('change',e=>{if(!e.matches)close()});
+});

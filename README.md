@@ -1,58 +1,35 @@
 # Portafolio de Alejandro Torres
 
-Base estática de Astro. La dirección de arte, el sistema de diseño, la interfaz y los contenidos quedan pendientes de definición por el autor. La portada está vacía intencionalmente y lleva `noindex` hasta su lanzamiento.
+Réplica independiente de la versión pública de Alejandro_Portfolio, capturada el 13 de diciembre de 2026 (publicada en Webflow el 7 de diciembre). Astro genera cuatro páginas estáticas: `/`, `/proyectos/`, `/about/` y `/style-guide/`.
 
 ## Desarrollo
 
-Requiere Node.js 24 y npm. Con nvm: `nvm use`.
+Node.js 24. Ejecutar `npm ci`, `npm run dev`, `npm run build` y `npm run preview`. La compilación valida los componentes y genera `dist/`.
 
-```sh
-npm ci
-npm run dev
-```
+## Edición y recursos
 
-Servidor: http://127.0.0.1:4321 (Astro indicará otro puerto si está ocupado).
-`npm run check` valida tipos y componentes. `npm run build` ejecuta esa validación y genera `dist/`. `npm run preview` sirve la compilación local.
+- `src/pages/`: entradas Astro con metadatos y contenido HTML local.
+- `src/migration/`: fragmentos de las páginas y manifiesto de procedencia con hashes del original.
+- `public/assets/`: CSS, JavaScript nativo y fuentes IBM Plex Sans/Mono. Los archivos compartidos se deduplican por su contenido. Los nombres con hash son identificadores estables, no se recalculan automáticamente al editar.
+- Las ilustraciones originales son SVG integrados en CSS/JavaScript; no dependen de un servidor de imágenes.
+- Se conservaron los componentes y las utilidades anteriores para futuras modificaciones; no se aplican sobre la réplica para evitar cambios visuales.
 
-## Arquitectura
+No se carga jQuery, el runtime de Webflow, su marca promocional, su CDN ni servicios de Webflow. El sitio no necesita una cuenta Webflow para funcionar. El correo abre la aplicación de correo del visitante; no hay backend de formularios.
 
-- `src/pages/`: rutas; portada vacía.
-- `src/layouts/`: estructura documental reutilizable, sin estilos.
-- `src/components/seo/`: metadatos y canonical.
-- `src/components/ui/`: reservado para el futuro sistema de diseño.
-- `src/config/`: configuración compartida.
-- `src/content.config.ts`: esquema validado de Content Collections.
-- `src/content/case-studies/`: casos reales en Markdown; colección inicialmente vacía.
-- `src/lib/`: consultas tipadas y utilidades.
-- `src/assets/`: imágenes que Astro puede optimizar.
-- `src/styles/`: reservado; no contiene tokens ni decisiones visuales.
-- `public/`: archivos estáticos copiados sin transformación.
+Los 12 proyectos conceptuales y las publicaciones de muestra son contenido del original. No se han presentado como trabajos nuevos ni sustituido por proyectos inventados.
 
-Se puede importar desde `src/` con el alias `@/`. No se añadieron frameworks de UI ni bibliotecas de estilos.
+## Publicación
 
-## Casos de estudio
+El workflow existente `.github/workflows/deploy.yml` compila y publica `dist/` al integrar cambios en `master`. Se conserva `public/CNAME` y la URL canónica `https://alejandro-torres.com`; no se cambió DNS ni la configuración del dominio.
 
-Cada archivo `.md` en `src/content/case-studies/` necesita frontmatter con `title` y `description`. Opcionales: `client`, `year` (entero), `disciplines` (lista), `role`, `cover` (`src` relativo a una imagen y `alt`), `order` (entero, por defecto 0) y `draft` (por defecto true). El cuerpo admite Markdown nativo. El nombre de archivo determina su identificador; los archivos que empiezan con `_` se excluyen.
+Trabajar en `migrate-webflow-independent` conserva la versión anterior en `master` y en el historial. La integración en `master` activa GitHub Pages. En el repositorio debe estar seleccionado GitHub Actions como origen de Pages.
 
-`getPublishedCaseStudies()` devuelve solo entradas con `draft: false`, ordenadas por `order` e identificador. La colección no crea rutas por sí sola. Las páginas de los casos se implementarán al definir la interfaz, usando esta consulta y `render()` de `astro:content`. No hay contenido ni rutas de casos ficticios. Al estar vacía, Astro puede emitir un aviso de que el glob no encontró archivos; es esperado.
+## Verificación de esta migración
 
-## GitHub Pages y dominio
+- `npm run build`: cuatro rutas, cero errores y cero advertencias de diagnóstico (un aviso informativo por variable sin usar del código original).
+- Navegador: portada, selección de proyecto, caso Forma, visor, cierre, archivo de 12 proyectos, búsqueda Savia, vista de lista, panel de filtros, About y guía de estilo.
+- Revisiones visuales a tamaños de escritorio, 768 px y 391 px; no se observó desbordamiento horizontal en las vistas comprobadas.
+- Consola sin errores en las páginas inspeccionadas.
+- Recursos de ejecución locales. Reglas y controles de movimiento reducido conservados y revisados en el código; no se simuló esa preferencia del sistema en navegador.
 
-La salida es estática y no requiere adaptador SSR. El workflow compila con `npm ci` y `npm run build`, y despliega `dist/` cuando se hace push a `master` o se ejecuta manualmente.
-
-Para publicar cuando corresponda:
-
-1. Cuando la nueva versión esté lista, integrar la rama `astro-portfolio` en `master` mediante un pull request en https://github.com/alejotorresc/alejotorresc.github.io.
-2. En Settings → Pages, elegir GitHub Actions como origen.
-3. Configurar `alejandro-torres.com` como dominio personalizado en Pages y los registros DNS en el proveedor siguiendo la documentación de GitHub. Activar Enforce HTTPS cuando el certificado esté disponible.
-4. Retirar `noindex` de la portada al tener contenido real listo para publicar.
-
-`site` apunta a `https://alejandro-torres.com`; no se configura un `base` de repositorio porque el dominio sirve desde la raíz. `public/CNAME` conserva el dominio y `.nojekyll` acompaña la salida estática. Si se cambia a una URL de proyecto `usuario.github.io/repositorio`, habrá que ajustar `site`, `base` y los enlaces, y retirar CNAME.
-
-La configuración local no modifica DNS, no crea un repositorio remoto y no publica el sitio.
-
-Referencias: https://docs.astro.build/en/guides/deploy/github/ y https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site
-
-## Trabajo en la nueva versión
-
-La rama `astro-portfolio` parte del historial de `master` y prepara el reemplazo por Astro. La web anterior y sus recursos siguen disponibles en `master` y en el historial Git. El workflow solo permite desplegar desde `master`, incluso al ejecutarlo manualmente. Trabajar en esta rama no publica la portada vacía.
+La URL de Designer proporcionada exige autenticación. Esta réplica corresponde a la versión publicada accesible y no certifica cambios aún sin publicar en Designer.

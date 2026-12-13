@@ -1,0 +1,22 @@
+{
+  "captured": "2026-12-13",
+  "published": "2026-12-07",
+  "pages": {
+    "index": {
+      "source": "https://alejandro-portfolio-589e3d.webflow.io/",
+      "sha256": "085ba55176bc9bccfee136074b3318f4579db367a59f30e03f31d1720756733f"
+    },
+    "proyectos": {
+      "source": "https://alejandro-portfolio-589e3d.webflow.io/proyectos",
+      "sha256": "855af8cdd2b252faefb80e01f80bb35ebab81ca2082252dc4a0c5987fe604f69"
+    },
+    "style-guide": {
+      "source": "https://alejandro-portfolio-589e3d.webflow.io/style-guide",
+      "sha256": "8c9e2212d7fdf7d0bc455ed189d29ea90cd05b33439b8189161168a3f08c135f"
+    },
+    "about": {
+      "source": "https://alejandro-portfolio-589e3d.webflow.io/about",
+      "sha256": "3eb081e4e2a75449d0bef6e36186b3c06c43a35c950acd3190e56c10126db88d"
+    }
+  }
+}

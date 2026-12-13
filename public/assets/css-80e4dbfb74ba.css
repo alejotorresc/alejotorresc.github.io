@@ -1,0 +1,19 @@
+
+.hp-dock{padding:4px;gap:4px;border-radius:6px;background:#141414;box-shadow:0 4px 20px #0002;align-items:center}
+.hp-logo{height:44px;min-height:44px;padding:0 12px;display:flex;align-items:center;background:transparent;border-radius:3px;font-size:21px;letter-spacing:-1px}
+.hp-logo:hover{background:#202020}
+.hp-expand-nav{position:relative;width:88px;height:44px;overflow:hidden;border-radius:3px;background:transparent;transition:width 420ms cubic-bezier(.4,0,.2,1)}
+.hp-expand-nav[data-open="true"]{width:200px}
+.hp-expand-toggle{position:absolute;left:0;top:0;width:88px;height:44px;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 10px;border:0;background:transparent;color:#aaa;border-radius:3px;font:11px "IBM Plex Mono",monospace;cursor:pointer;opacity:1;visibility:visible;transition:opacity 160ms ease 120ms,visibility 0s}
+.hp-expand-toggle i{font:normal 16px/1 "IBM Plex Sans",sans-serif}
+.hp-expand-nav[data-open="true"] .hp-expand-toggle{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 140ms ease,visibility 0s 140ms}
+.hp-expand-links{display:flex;align-items:center;gap:4px;width:200px;height:44px;padding:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 180ms ease,visibility 0s 180ms}
+.hp-expand-nav[data-open="true"] .hp-expand-links{opacity:1;visibility:visible;pointer-events:auto;transition:opacity 220ms ease 100ms,visibility 0s}
+.hp-expand-links a{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;flex:1;padding:0 8px;border-radius:3px;color:#a0a0a0;font:11px "IBM Plex Mono",monospace;white-space:nowrap;transition:background-color 140ms linear,color 140ms linear}
+.hp-expand-links a:before{content:"";width:4px;height:4px;flex:none;border:1px solid currentColor;border-radius:50%}
+.hp-expand-links a:hover,.hp-expand-links a:focus-visible,.hp-expand-toggle:hover{background:#242424;color:#fff}
+.hp-expand-links a:hover:before,.hp-expand-links a:focus-visible:before{background:currentColor}
+.hp-dock :is(a,button):focus-visible{outline:1px solid #eee;outline-offset:-3px}
+.hp-dock :is(a,button):focus:not(:focus-visible){outline:none}
+@media(max-width:600px){.hp-logo{font-size:19px;padding:0 8px}.hp-expand-nav[data-open="true"],.hp-expand-links{width:184px}.hp-expand-links{gap:2px}.hp-expand-links a{font-size:11px;gap:5px;padding:0 6px}}
+@media(prefers-reduced-motion:reduce){.hp-expand-nav,.hp-expand-nav *{transition:none!important}}

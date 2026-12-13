@@ -1,0 +1,1 @@
+.case-page>.hp-dock{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:10;display:flex;visibility:visible;opacity:1}.case-content{padding-bottom:104px}.case-side{max-height:calc(100svh - 120px)}@media(max-width:800px){.case-side{max-height:48svh}.case-page>.hp-dock{bottom:max(16px,env(safe-area-inset-bottom))}.case-content{padding-bottom:100px}}

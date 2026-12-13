@@ -1,0 +1,12 @@
+
+.px-root[data-view=list]{position:relative;isolation:isolate;background:#101113}
+.px-list-ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 450ms ease}
+.px-root[data-view=list] .px-list-ambient[data-visible=true]{opacity:1}
+.px-list-ambient-layer{position:absolute;inset:-15%;background-size:cover;background-position:center;filter:blur(85px);transform:scale(1.12);opacity:0;transition:opacity 650ms ease}
+.px-list-ambient:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(8,8,8,.64),rgba(8,8,8,.46));}
+.px-root[data-view=list] .px-header{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.px-root[data-view=list] .px-list-head{color:#aaa;border-color:#ffffff26}
+.px-root[data-view=list] .px-case{border-color:#ffffff1c}
+.px-root[data-view=list] :is(.px-title,.px-meta,.px-description){color:#b4b4b4}
+.px-root[data-view=list] .px-case:is(:hover,:focus-visible) :is(.px-title,.px-meta,.px-description){color:#fff}
+@media(prefers-reduced-motion:reduce){.px-list-ambient,.px-list-ambient-layer{transition:none}}

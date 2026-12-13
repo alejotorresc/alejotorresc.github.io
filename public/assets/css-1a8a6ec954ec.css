@@ -1,0 +1,2 @@
+.case-page:focus,.case-viewer:focus,.mobile-site-menu:focus,.px-filter-modal:focus{outline:none!important}
+html[data-input-mode=pointer] :is(button,a,[role=button]):focus{outline:none!important;box-shadow:none}

@@ -1,0 +1,1 @@
+document.querySelectorAll('.kx-library [data-filter],.kx-library [data-view],.kx-copy').forEach(b=>{b.removeAttribute('href');b.setAttribute('role','button');b.setAttribute('tabindex','0');b.addEventListener('click',e=>e.preventDefault());b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();b.click()}})});

@@ -1,0 +1,36 @@
+
+document.addEventListener('DOMContentLoaded',()=>{
+const page=document.querySelector('.case-page');if(!page)return;
+const reduced=matchMedia('(prefers-reduced-motion:reduce)'),viewer=document.createElement('div');
+viewer.className='case-viewer';viewer.tabIndex=-1;viewer.hidden=true;viewer.setAttribute('role','dialog');viewer.setAttribute('aria-modal','true');viewer.setAttribute('aria-label','Imágenes del proyecto a pantalla completa');
+viewer.innerHTML='<button class="case-viewer-close" type="button" aria-label="Cerrar pantalla completa">Cerrar <span aria-hidden="true">×</span></button><figure class="case-viewer-stage"></figure><div class="case-viewer-controls"><button class="case-viewer-arrow" type="button" aria-label="Imagen anterior"><span aria-hidden="true">←</span> Anterior</button><div class="case-viewer-dots" role="status" aria-live="polite"></div><button class="case-viewer-arrow" type="button" aria-label="Imagen siguiente">Siguiente <span aria-hidden="true">→</span></button></div>';
+document.body.append(viewer);const stage=viewer.querySelector('.case-viewer-stage'),dots=viewer.querySelector('.case-viewer-dots'),closeButton=viewer.querySelector('.case-viewer-close');
+let images=[],index=0,origin=null,ratio=1,previousInert=false,closing=false,startX=null;
+function size(){const art=stage.firstElementChild;if(!art)return;const bounds=stage.getBoundingClientRect();const width=Math.min(bounds.width,bounds.height*ratio);art.style.width=width+'px';art.style.height=width/ratio+'px'}
+function show(n){if(closing)return;index=(n+images.length)%images.length;const source=images[index],rect=source.getBoundingClientRect();ratio=rect.width/rect.height||1;const art=source.cloneNode(true);art.querySelectorAll('.case-enlarge').forEach(e=>e.remove());art.removeAttribute('id');art.classList.add('case-viewer-art');art.setAttribute('role','img');art.setAttribute('aria-label',source.getAttribute('aria-label')||'Composición visual del proyecto');const appearance=getComputedStyle(source);['backgroundImage','backgroundSize','backgroundPosition','backgroundColor','backgroundRepeat'].forEach(prop=>art.style[prop]=appearance[prop]);stage.replaceChildren(art);size();dots.textContent=(index+1)+' de '+images.length;if(!reduced.matches)art.animate([{opacity:.4},{opacity:1}],{duration:160,easing:'ease-out'})}
+function open(button){origin=button;images=[...page.querySelectorAll('.case-hero,.case-artboard,.case-pair-art')];index=images.indexOf(button.parentElement);previousInert=page.inert;page.inert=true;viewer.inert=false;viewer.hidden=false;show(index);viewer.focus({preventScroll:true})}
+function close(){if(viewer.hidden||closing)return;closing=true;const finish=()=>{viewer.hidden=true;hideCursor();page.inert=previousInert;origin?.focus({preventScroll:true});stage.replaceChildren();closing=false};if(reduced.matches)finish();else viewer.animate([{opacity:1},{opacity:0}],{duration:120,easing:'ease-out'}).finished.then(finish,finish)}
+function enhance(){page.querySelectorAll('.case-hero,.case-artboard,.case-pair-art').forEach((el,i)=>{if(el.querySelector('.case-enlarge'))return;el.classList.add('case-media');el.removeAttribute('role');const b=document.createElement('button');b.className='case-enlarge';b.type='button';b.setAttribute('aria-label','Ampliar imagen '+(i+1)+' del proyecto');b.addEventListener('click',()=>open(b));el.append(b)})}
+new MutationObserver(enhance).observe(page,{childList:true,subtree:true});enhance();
+const enlargeCursor=document.createElement('span');enlargeCursor.className='case-enlarge-cursor';enlargeCursor.textContent='AMPLIAR';enlargeCursor.setAttribute('aria-hidden','true');page.append(enlargeCursor);
+page.addEventListener('pointermove',e=>{const active=e.target.closest('.case-enlarge');if(!active||e.pointerType!=='mouse'||!matchMedia('(hover:hover) and (pointer:fine)').matches){enlargeCursor.dataset.visible='false';return}if(!enlargeCursor.isConnected)page.append(enlargeCursor);enlargeCursor.style.left=Math.max(12,Math.min(innerWidth-140,e.clientX+16))+'px';enlargeCursor.style.top=Math.max(12,Math.min(innerHeight-44,e.clientY+16))+'px';enlargeCursor.dataset.visible='true'});
+page.addEventListener('pointerleave',()=>enlargeCursor.dataset.visible='false');
+page.addEventListener('click',()=>enlargeCursor.dataset.visible='false');
+page.addEventListener('scroll',()=>enlargeCursor.dataset.visible='false',{passive:true});
+
+const pointer=matchMedia('(hover:hover) and (pointer:fine)');
+const cursor=document.createElement('span');cursor.className='case-viewer-cursor';cursor.setAttribute('aria-hidden','true');viewer.append(cursor);
+function hideCursor(){cursor.dataset.visible='false'}
+[-1,1].forEach(direction=>{const zone=document.createElement('button');zone.type='button';zone.className='case-viewer-side '+(direction<0?'case-viewer-left':'case-viewer-right');zone.setAttribute('aria-label',direction<0?'Volver a la imagen anterior':'Continuar a la siguiente imagen');zone.innerHTML='<span>'+(direction<0?'← VOLVER':'CONTINUAR →')+'</span>';zone.addEventListener('click',()=>show(index+direction));zone.addEventListener('pointermove',e=>{if(!pointer.matches||e.pointerType!=='mouse')return;cursor.textContent=direction<0?'← VOLVER':'CONTINUAR →';cursor.style.left=Math.max(12,Math.min(innerWidth-170,e.clientX+16))+'px';cursor.style.top=Math.max(12,Math.min(innerHeight-44,e.clientY+16))+'px';cursor.dataset.visible='true'});zone.addEventListener('pointerleave',hideCursor);zone.addEventListener('blur',hideCursor);viewer.append(zone)});
+viewer.addEventListener('pointerleave',hideCursor);closeButton.addEventListener('pointerenter',hideCursor);
+viewer.querySelector('[aria-label="Imagen anterior"]').innerHTML='<span aria-hidden="true">←</span> Volver';
+viewer.querySelector('[aria-label="Imagen siguiente"]').innerHTML='Continuar <span aria-hidden="true">→</span>';
+
+closeButton.addEventListener('click',close);viewer.querySelector('[aria-label="Imagen anterior"]').addEventListener('click',()=>show(index-1));viewer.querySelector('[aria-label="Imagen siguiente"]').addEventListener('click',()=>show(index+1));
+viewer.addEventListener('click',e=>{if(e.target===viewer)close()});
+stage.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){startX=e.clientX;stage.setPointerCapture(e.pointerId)}});
+stage.addEventListener('pointerup',e=>{if(startX!==null&&Math.abs(e.clientX-startX)>40)show(index+(e.clientX<startX?1:-1));startX=null});
+stage.addEventListener('pointercancel',()=>startX=null);
+window.addEventListener('resize',()=>{if(!viewer.hidden)size()});
+document.addEventListener('keydown',e=>{if(viewer.hidden)return;if(['Escape','ArrowLeft','ArrowRight','Tab'].includes(e.key)){e.stopImmediatePropagation();if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='ArrowLeft'){e.preventDefault();show(index-1)}else if(e.key==='ArrowRight'){e.preventDefault();show(index+1)}else{const buttons=[...viewer.querySelectorAll('button')].filter(b=>b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden');if(e.shiftKey&&(document.activeElement===buttons[0]||document.activeElement===viewer)){e.preventDefault();buttons.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===buttons.at(-1)){e.preventDefault();buttons[0].focus()}}}},true);
+});

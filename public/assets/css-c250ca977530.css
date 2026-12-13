@@ -1,0 +1,16 @@
+
+.case-media{position:relative}.case-enlarge{position:absolute;inset:0;z-index:2;border:0;background:transparent;cursor:zoom-in;color:#eee;border-radius:4px}.case-enlarge:after{content:"↗";position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:32px;height:32px;background:#141414cc;border-radius:3px;opacity:0;transition:opacity 180ms}.case-media:hover>.case-enlarge:after,.case-enlarge:focus-visible:after{opacity:1}
+.case-viewer{position:fixed;inset:0;z-index:220;background:#080808;color:#eee;display:grid;place-items:center;font-family:"IBM Plex Sans",sans-serif;overscroll-behavior:none}.case-viewer[hidden]{display:none}
+.case-viewer-stage{position:relative;overflow:hidden;border-radius:4px;margin:0;touch-action:pan-y}
+.case-viewer-stage>.case-viewer-art{width:100%;height:100%;min-height:0;aspect-ratio:auto;margin:0;pointer-events:none;border-radius:4px}
+.case-viewer-stage .case-word{font-size:clamp(60px,12vw,200px)}
+.case-viewer-close{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:44px;height:44px;border:0;background:#191919;border-radius:3px;color:#aaa;font:28px/1 "IBM Plex Sans",sans-serif;cursor:pointer;transition:color 160ms,background 160ms}
+.case-viewer-close:hover{color:#fff;background:#242424}.case-viewer-controls{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:20px}
+.case-viewer-dots{display:flex;align-items:center;gap:0}.case-viewer-dot{width:28px;height:32px;background:none;border:0;padding:0;display:grid;place-items:center;cursor:pointer}
+.case-viewer-dot:after{content:"";width:4px;height:4px;border-radius:50%;background:#555;transition:background 180ms,transform 180ms}
+.case-viewer-dot[aria-current=true]:after{background:#eee;transform:scale(1.5)}
+.case-viewer-arrow{width:36px;height:36px;border:0;background:transparent;color:#888;font:20px/1 "IBM Plex Sans",sans-serif;cursor:pointer}.case-viewer-arrow:hover{color:#fff}
+.case-viewer button:focus-visible{outline:1px solid #aaa;outline-offset:3px}.case-viewer button:focus:not(:focus-visible){outline:none}
+@media(hover:none){.case-enlarge:after{opacity:1}}
+@media(max-width:600px){.case-viewer-close{top:12px;right:12px}.case-viewer-controls{bottom:max(16px,env(safe-area-inset-bottom))}.case-viewer-stage .case-word{font-size:18vw}}
+@media(prefers-reduced-motion:reduce){.case-viewer *{transition:none!important}}

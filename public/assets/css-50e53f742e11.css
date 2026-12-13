@@ -1,0 +1,11 @@
+
+.case-viewer-close{background:transparent;border:0;color:#aaa;min-width:96px;border-radius:2px;font:11px "IBM Plex Mono",monospace;text-transform:uppercase;gap:12px}
+.case-viewer-close:hover{background:transparent;color:#fff}.case-viewer-close span{font-size:20px}
+.case-viewer-arrow{background:transparent;border:0;border-radius:2px;color:#aaa;font:11px "IBM Plex Mono",monospace;text-transform:uppercase}
+.case-viewer-arrow:hover,.case-viewer-arrow:active{background:transparent;color:#fff}
+.case-viewer-dots{font:11px "IBM Plex Mono",monospace;color:#999;text-shadow:none}
+.case-viewer-side{display:none;position:absolute;top:72px;bottom:132px;width:12vw;z-index:2;padding:16px;border:0;background:transparent;color:#ddd;cursor:none;font:11px "IBM Plex Mono",monospace}
+.case-viewer-left{left:0}.case-viewer-right{right:0}.case-viewer-side>span{opacity:0}.case-viewer-side:focus-visible>span{opacity:1}
+.case-viewer-cursor{display:none;position:fixed;z-index:5;pointer-events:none;background:#080808;color:#eee;padding:8px 10px;border-radius:2px;font:12px "IBM Plex Mono",monospace;white-space:nowrap;opacity:0;transition:opacity 120ms}
+@media(hover:hover) and (pointer:fine) and (min-width:801px){.case-viewer-side{display:block}.case-viewer-cursor{display:block}.case-viewer-cursor[data-visible=true]{opacity:1}.case-viewer-controls{display:flex;width:auto;bottom:64px;pointer-events:none}.case-viewer-controls>.case-viewer-arrow{display:none}.case-viewer-stage{left:12vw;right:12vw}}
+@media(prefers-reduced-motion:reduce){.case-viewer-cursor{transition:none}}

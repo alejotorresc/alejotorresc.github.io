@@ -1,0 +1,1 @@
+.pt-guide .pt-nav[open]{border-bottom-left-radius:0;border-bottom-right-radius:0}body:has(.pt-nav[open])::before{pointer-events:auto}

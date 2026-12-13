@@ -1,0 +1,30 @@
+
+.px-grid{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:auto;grid-auto-flow:row;gap:16px}
+.px-card{padding:0;grid-row:auto!important}.px-case{position:relative}.px-grid .px-card .px-art{aspect-ratio:5/4}
+.px-root:not([data-view=list]) .px-description,.px-root:not([data-view=list]) .px-meta{display:none}
+.px-root:not([data-view=list]) .px-title{position:absolute;left:12px;bottom:12px;right:12px;margin:0;font-size:14px;line-height:1.3;color:#fff;opacity:0;z-index:2;transition:opacity 140ms}
+.px-root:not([data-view=list]) .px-art:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#000b);opacity:0;transition:opacity 140ms}
+.px-root:not([data-view=list]) .px-case:hover .px-title,.px-root:not([data-view=list]) .px-case:focus-visible .px-title,.px-root:not([data-view=list]) .px-case:hover .px-art:after,.px-root:not([data-view=list]) .px-case:focus-visible .px-art:after{opacity:1}
+.px-case-hint{display:none}.px-views{position:fixed;bottom:44px;left:16px;z-index:50;display:flex;gap:4px;padding:4px;background:#141414;border-radius:6px}
+.px-views button{height:44px;padding:0 16px;background:none;color:#999;border:0;border-radius:3px;font:11px "IBM Plex Mono",monospace;cursor:pointer}
+.px-views button:hover,.px-views button[aria-pressed=true]{color:white;background:#292929}.px-views button:focus-visible{outline:1px solid white;outline-offset:-3px}
+.px-list-head{display:none}.px-root[data-view=list] .px-grid{display:block}
+.px-root[data-view=list] .px-list-head,.px-root[data-view=list] .px-case{display:grid;grid-template-columns:1.1fr .8fr 2fr 24px;gap:24px;align-items:center}
+.px-root[data-view=list] .px-list-head{font:10px "IBM Plex Mono",monospace;color:#888;padding:16px 12px;border-bottom:1px solid #333}
+.px-root[data-view=list] .px-case{min-height:72px;padding:16px 12px;border-bottom:1px solid #262626;transition:background-color 140ms}
+.px-root[data-view=list] .px-case:hover,.px-root[data-view=list] .px-case:focus-visible{background:#141414;cursor:pointer}
+.px-root[data-view=list] .px-art{display:none}.px-root[data-view=list] .px-title{grid-column:1;grid-row:1;margin:0;font-size:18px}
+.px-root[data-view=list] .px-meta{grid-column:2;grid-row:1;margin:0;line-height:1.5;color:#999}
+.px-root[data-view=list] .px-description{grid-column:3;grid-row:1;margin:0;color:#999}
+.px-root[data-view=list] .px-case:after{content:"↗";grid-column:4;grid-row:1;color:#999;font-size:18px}
+body:has(.px-root[data-view=list]) .px-cursor{display:none}
+@media(max-width:1100px){.px-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:800px){.px-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.px-root[data-view=list] .px-list-head,.px-root[data-view=list] .px-case{grid-template-columns:1fr .8fr 1.4fr 20px;gap:16px}}
+@media(max-width:600px){.px-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.px-root:not([data-view=list]) .px-title{left:8px;bottom:8px;right:8px;font-size:12px;opacity:1}.px-root:not([data-view=list]) .px-art:after{opacity:1}
+.px-views{bottom:88px;left:50%;transform:translateX(-50%)}.px-views button{height:36px;padding:0 16px}.px-root{padding-bottom:168px}
+.px-root[data-view=list] .px-list-head{grid-template-columns:1fr 1fr}.px-list-head span:nth-child(3){display:none}
+.px-root[data-view=list] .px-case{grid-template-columns:1fr 1fr 20px;gap:8px 12px;padding:16px 8px}
+.px-root[data-view=list] .px-title{font-size:16px}.px-root[data-view=list] .px-meta{font-size:9px}
+.px-root[data-view=list] .px-description{grid-column:1/3;grid-row:2;font-size:13px}
+.px-root[data-view=list] .px-case:after{grid-column:3}
+}

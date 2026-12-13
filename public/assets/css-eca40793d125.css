@@ -1,0 +1,13 @@
+
+.mobile-site-menu{overflow-y:auto;padding:24px;background:rgba(8,8,8,.72)}
+.mobile-menu-header{max-width:1120px;width:100%;margin:0 auto 28px;flex-shrink:0}.mobile-menu-brand{font:11px "IBM Plex Mono",monospace;letter-spacing:.04em;color:#999}
+.mobile-menu-links{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:12px;width:100%;max-width:1120px;margin:auto}
+.mobile-menu-links a{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;border:0;border-radius:6px;padding:24px;min-height:190px;background:#141414;overflow:hidden;font-size:28px;line-height:1.15;isolation:isolate}
+.mobile-menu-links a small,.mobile-menu-clock small{font:10px "IBM Plex Mono",monospace;letter-spacing:.03em;color:#aaa}
+.mobile-menu-links .mobile-menu-projects{grid-row:span 2;min-height:440px;background:#141b40}
+.mobile-menu-projects:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 70% 55%,transparent 0 6%,#bdc8ff 6.3% 7%,transparent 7.3% 11%),radial-gradient(ellipse at 70% 60%,#354fee,transparent 65%);z-index:-1;transform:rotate(-18deg) scale(1.25)}
+.mobile-menu-projects:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#08080855,transparent 50%,#080808aa)}
+.mobile-menu-links a strong{font-weight:400;font-size:clamp(28px,4vw,48px);letter-spacing:-.04em}
+.mobile-menu-links a span{font-size:14px;line-height:1.4;color:#ccc}.mobile-menu-contact{grid-column:1/-1}.mobile-menu-clock{border-radius:6px;background:#141414;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:180px}
+.mobile-menu-clock time{font:400 clamp(32px,6vw,64px)/1 "IBM Plex Sans",sans-serif;letter-spacing:-.04em}.mobile-menu-note{width:100%;max-width:1120px;margin:28px auto 0;padding-bottom:24px}
+@media(max-width:600px){.mobile-site-menu{padding:16px}.mobile-menu-header{margin-bottom:16px}.mobile-menu-links{gap:10px}.mobile-menu-links a{padding:16px;min-height:138px;font-size:22px}.mobile-menu-links .mobile-menu-projects{grid-column:1/-1;grid-row:auto;min-height:220px}.mobile-menu-links .mobile-menu-contact{grid-column:2;grid-row:2}.mobile-menu-clock{grid-column:1/-1;min-height:100px;flex-direction:row;align-items:center;padding:16px;gap:16px}.mobile-menu-clock time{font-size:38px}.mobile-menu-links a strong{font-size:28px}.mobile-menu-links a span{font-size:12px}.mobile-menu-note{font-size:9px;margin-top:16px}}

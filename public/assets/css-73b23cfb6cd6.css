@@ -1,0 +1,11 @@
+
+.hp-art-e{background:radial-gradient(ellipse at 50% 100%,#d4ee8a 0 14%,transparent 14.5%),repeating-radial-gradient(ellipse at 50% 100%,#a6c56f 0 2%,#153d2e 2.5% 7%);background-size:100% 100%}
+.hp-art-f{background:repeating-linear-gradient(112deg,transparent 0 12%,#ea408a 12.5% 15%,transparent 15.5% 22%),radial-gradient(ellipse at 25% 70%,#ffb7dc,#64246a 45%,#160e2b 75%)}
+.hp-art-g{background:conic-gradient(from 45deg at 65% 50%,#ddd3bb,#5b554a,#faf3df,#918774,#ddd3bb)}
+.hp-art-h{background:repeating-radial-gradient(ellipse at 0 10%,#073641 0 5%,#70c6ca 5.5% 8%,#cee6d6 8.5% 10%);background-size:150% 150%}
+.hp-art-i{background:repeating-linear-gradient(0deg,transparent 0 39px,#d0f14b 40px 42px),repeating-linear-gradient(90deg,#272d20 0 39px,#d0f14b 40px 42px)}
+.hp-art-j{background:radial-gradient(circle at 60% 45%,#fdf3e0 0 7%,#e3a461 7.5% 8%,#4c263b 8.5% 18%,#a24d50 18.5% 19%,#28172c 19.5% 32%,#e1a275 32.5% 33%,#140f21 33.5%)}
+.hp-art-k{background:repeating-linear-gradient(45deg,#ea663b88 0 10%,transparent 10.5% 20%),repeating-linear-gradient(-45deg,#e8c49c 0 10%,#602b25 10.5% 20%)}
+.hp-art-l{background:repeating-radial-gradient(circle at 80% 70%,#e3ded1 0 3%,#494c48 3.5% 4%,#101916 4.5% 9%)}
+.px-card[data-id=savia] .px-art{aspect-ratio:1}.px-card[data-id=pulso] .px-art{aspect-ratio:2/3}.px-card[data-id=pliegue] .px-art{aspect-ratio:3/4}.px-card[data-id=marea] .px-art{aspect-ratio:4/3}.px-card[data-id=nexo] .px-art{aspect-ratio:3/4}.px-card[data-id=orbita] .px-art{aspect-ratio:1}.px-card[data-id=trama] .px-art{aspect-ratio:4/3}.px-card[data-id=eco] .px-art{aspect-ratio:2/3}
+.px-grid{grid-auto-rows:1px;row-gap:0;grid-auto-flow:row dense}.px-card{padding-bottom:32px}

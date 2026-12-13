@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',()=>{const links=document.querySelector('.hp-expand-links');if(links&&!links.querySelector('[href="/about"]')){const a=document.createElement('a');a.href='/about';a.textContent='ABOUT';links.insertBefore(a,links.lastElementChild)}});

@@ -1,0 +1,9 @@
+@media(max-width:800px){
+.px-views,.px-list-preview,.px-list-ambient{display:none!important}
+.px-root{padding:16px 16px 144px}.px-header{position:relative;top:auto;display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;padding:0 0 20px;background:transparent}
+.px-search-shell{grid-column:1/-1;width:100%}.px-search{font-size:16px!important;height:48px!important;min-height:48px}
+.px-count{margin:0;line-height:44px;font-size:10px;grid-column:1;grid-row:2}.px-back{display:none}
+.px-header .px-filter-trigger{position:static;grid-column:2;grid-row:2;height:44px;background:transparent;padding:0 8px;font-size:11px}
+.px-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.px-root:not([data-view=list]) .px-title{opacity:1;font-size:13px;left:10px;right:10px;bottom:10px}.px-root:not([data-view=list]) .px-art:after{opacity:1}
+.px-filter-modal{padding:16px;align-items:center}.px-filter-sheet{max-height:calc(100svh - 48px)}.px-filter-cards{grid-template-columns:1fr}.px-filter-thumb{width:64px}.px-filter-card{grid-template-columns:64px 1fr;padding:12px;gap:16px}.px-filter-label{font-size:17px}.px-filter-label small{font-size:10px}.px-filter-heading h2{font-size:24px}.px-filter-close{width:48px;height:48px}
+}

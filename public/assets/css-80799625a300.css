@@ -1,0 +1,12 @@
+
+/* About: dominant visual strip, shared bottom baseline */
+.ab-ticker{--ticker-height:clamp(420px,72svh,900px);width:100vw;height:var(--ticker-height);margin:0 calc(50% - 50vw) 64px;overflow:hidden}
+.ab-ticker-track{height:calc(var(--ticker-height) - 44px);align-items:flex-end;animation-duration:52s}
+.ab-ticker-group{height:100%;align-items:flex-end;gap:20px;padding-right:20px}
+.ab-tick-item,.ab-tick-item:nth-child(2),.ab-tick-item:nth-child(3){width:max(320px,34vw);align-self:flex-end;display:flex;flex-direction:column}
+.ab-tick-item>div{height:calc((var(--ticker-height) - 80px)*.68);border-radius:6px}
+.ab-tick-item:nth-child(2)>div{height:calc(var(--ticker-height) - 80px)}
+.ab-tick-item:nth-child(3)>div{height:calc((var(--ticker-height) - 80px)*.82)}
+.ab-tick-item figcaption{order:-1;text-align:center;font-size:10px;line-height:1.4;padding:0 16px 16px;color:#999}
+.ab-ticker-toggle{right:24px;bottom:0;min-height:40px}
+@media(max-width:800px){.ab-ticker{--ticker-height:clamp(360px,64svh,680px);margin-bottom:40px}.ab-ticker-group{gap:12px;padding-right:12px}.ab-tick-item,.ab-tick-item:nth-child(2),.ab-tick-item:nth-child(3){width:76vw;min-width:240px}.ab-tick-item figcaption{font-size:9px;padding-bottom:12px}.ab-ticker-toggle{right:16px}}

@@ -1,0 +1,12 @@
+
+.px-list-preview{position:fixed;right:16px;top:var(--preview-top,120px);width:clamp(180px,23vw,320px);aspect-ratio:5/4;background-size:cover;background-position:center;border-radius:4px;z-index:40;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(5px);transition:opacity 140ms ease,transform 180ms ease,visibility 0s 180ms}
+.px-list-preview[data-visible=true]{opacity:1;visibility:visible;transform:translateY(0);transition:opacity 140ms ease,transform 180ms ease}
+.px-root[data-view=list] .px-case{background:transparent}
+.px-root[data-view=list] .px-title,.px-root[data-view=list] .px-meta,.px-root[data-view=list] .px-description{color:#888;transition:color 140ms}
+.px-root[data-view=list] .px-case:hover,.px-root[data-view=list] .px-case:focus-visible{background:transparent}
+.px-root[data-view=list] .px-case:is(:hover,:focus-visible) :is(.px-title,.px-meta,.px-description){color:#f2f2f2}
+.px-root[data-view=list] .px-title{position:relative}
+.px-root[data-view=list] .px-title:before{content:"";position:absolute;left:-10px;top:50%;width:4px;height:4px;background:#f2f2f2;border-radius:50%;opacity:0;transform:translateY(-50%)}
+.px-root[data-view=list] .px-case:is(:hover,:focus-visible) .px-title:before{opacity:1}
+@media(max-width:800px),(hover:none){.px-list-preview{display:none}}
+@media(prefers-reduced-motion:reduce){.px-list-preview{transition:none;transform:none}}
