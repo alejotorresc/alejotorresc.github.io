@@ -29,23 +29,9 @@ async function open(id,link){
 if(busy||!page.hidden)return;const p=data.find(x=>x.id===id);if(!p)return;busy=true;current=p;opener=link;
 render(p);page.hidden=false;page.scrollTo({top:0,behavior:'instant'});overflow=document.body.style.overflow;document.body.style.overflow='hidden';states=[...document.body.children].filter(e=>e!==page&&!['SCRIPT','STYLE'].includes(e.tagName)).map(e=>[e,e.inert]);states.forEach(([e])=>e.inert=true);
 document.querySelectorAll('.px-list-preview,.px-cursor,.hp-case-cursor').forEach(e=>{e.style.opacity='0';e.dataset.visible='false'});
-const hero=page.querySelector('.case-hero'),side=page.querySelector('.case-side'),intro=page.querySelector('.case-narrative'),finish=()=>{busy=false;page.focus({preventScroll:true})};
+const finish=()=>{busy=false;page.focus({preventScroll:true})};
 if(reduced.matches){finish();return}
-const curtain=document.createElement('div');curtain.className='case-curtain';curtain.setAttribute('aria-hidden','true');const label=document.createElement('div');label.className='case-curtain-label';const name=document.createElement('span');name.textContent=p.name.toUpperCase();const detail=document.createElement('span');detail.textContent=p.headline.toUpperCase();label.append(name,detail);const atmosphere=document.createElement('div');atmosphere.className='case-curtain-atmosphere';const palette=getComputedStyle(hero);atmosphere.style.backgroundImage=palette.backgroundImage;atmosphere.style.backgroundColor=palette.backgroundColor;curtain.append(atmosphere,label);document.body.append(curtain);
-side.style.opacity='0';intro.style.opacity='0';
-const ease='cubic-bezier(.76,0,.24,1)',soft='cubic-bezier(.22,1,.36,1)';
-const run=(el,frames,options)=>el.animate(frames,options).finished.catch(()=>{});
-try{
-await run(curtain,[{opacity:0},{opacity:1}],{duration:160,easing:'ease-out',fill:'both'});
-await Promise.all([run(atmosphere,[{opacity:0,transform:'scale(1.2)'},{opacity:.8,transform:'scale(1.08)'}],{duration:480,easing:soft,fill:'both'}),run(label,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:300,easing:soft,fill:'both'})]);
-const content=page.querySelector('.case-content');run(content,[{transform:'translateY(90px)'},{transform:'translateY(0)'}],{duration:1000,easing:soft});
-const reveal=run(curtain,[{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 100% 0)'}],{duration:680,easing:ease,fill:'forwards'});
-run(label,[{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-18px)'}],{duration:220,easing:'ease-in',fill:'forwards'});
-run(hero,[{clipPath:'inset(0 0 5% 0)',transform:'translateY(20px)'},{clipPath:'inset(0 0 0 0)',transform:'translateY(0)'}],{duration:850,easing:soft,fill:'both'});
-run(side,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],{duration:700,delay:260,easing:soft});
-run(intro,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}],{duration:700,delay:340,easing:soft});
-await reveal;
-}finally{curtain.remove();side.style.opacity='';intro.style.opacity='';finish()}
+try{await page.animate([{opacity:.25},{opacity:1}],{duration:350,easing:'cubic-bezier(.22,.68,0,1)'}).finished;}finally{finish();}
 }
 document.addEventListener('click',e=>{const link=e.target.closest('[data-project]');if(!link||!data.some(p=>p.id===link.dataset.project))return;e.preventDefault();e.stopImmediatePropagation();open(link.dataset.project,link)},true);
 page.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}if(e.key==='Tab'){const all=[...page.querySelectorAll('button,a[href]')].filter(el=>!el.closest('[inert]')&&el.getAttribute('aria-hidden')!=='true'&&el.getClientRects().length),first=all[0],last=all[all.length-1];if(e.shiftKey&&(document.activeElement===first||document.activeElement===page)){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});

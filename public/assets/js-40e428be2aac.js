@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     priorOverflow=document.body.style.overflow;
     states=[...document.body.children].filter(el=>el!==menu&&!['STYLE','SCRIPT','LINK'].includes(el.tagName)).map(el=>[el,el.inert]);states.forEach(([el])=>el.inert=true);
     menu.hidden=false;menu.inert=false;position();document.body.style.overflow='hidden';button.setAttribute('aria-expanded','true');
-    if(!reduced.matches){animations.push(menu.animate([{opacity:0},{opacity:1}],{duration:280,easing:'ease-out'}));menu.querySelectorAll('.mobile-menu-links>a,.mobile-menu-clock').forEach((el,i)=>animations.push(el.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],{duration:380,delay:30*i,easing:'cubic-bezier(.22,.68,0,1)',fill:'backwards'})));}
+    if(!reduced.matches)animations.push(menu.animate([{opacity:0},{opacity:1}],{duration:250,easing:'ease-out'}));
     closeButton.focus({preventScroll:true});
   }
   document.addEventListener('click',e=>{const button=e.target.closest('.hp-expand-toggle');if(button&&matchMedia('(max-width:1366px), (pointer:coarse)').matches){e.preventDefault();e.stopImmediatePropagation();open(button);}},true);

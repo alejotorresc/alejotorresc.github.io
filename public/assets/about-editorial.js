@@ -4,7 +4,7 @@
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
    if(!entry.isIntersecting)return;
-   if(!reduced.matches)entry.target.animate([{opacity:.25,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.22,.68,0,1)'});
+   if(!reduced.matches)entry.target.animate([{opacity:.5},{opacity:1}],{duration:350,easing:'cubic-bezier(.22,.68,0,1)'});
    observer.unobserve(entry.target);
   }),{threshold:.12});
   root.querySelectorAll('[data-reveal]').forEach(el=>observer.observe(el));
@@ -13,6 +13,11 @@
    detail.addEventListener('toggle',()=>{if(state)state.textContent=detail.open?'Cerrar':'Leer';});
   });
   const links=[...root.querySelectorAll('.ae-index a')];
+  links.forEach(link=>{
+   const parts=link.textContent.trim().match(/^(\d+\s*\/)\s*(.+)$/);if(!parts)return;
+   const number=document.createElement('span'),label=document.createElement('span');
+   number.className='ae-index-number';number.textContent=parts[1];label.textContent=parts[2];link.replaceChildren(number,label);
+  });
   const sections=new IntersectionObserver(entries=>entries.forEach(entry=>{
    if(entry.isIntersecting)links.forEach(a=>{if(a.hash==='#'+entry.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
   }),{rootMargin:'-10% 0px -55% 0px',threshold:0});

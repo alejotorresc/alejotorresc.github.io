@@ -2,7 +2,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 :is(.hp-dock,.px-root,.case-page,.case-viewer,.mobile-site-menu,.pt-root,.kx-library) :is(a,button,summary){-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:color 220ms var(--interaction-ease),background-color 220ms var(--interaction-ease),border-color 220ms var(--interaction-ease),opacity 220ms var(--interaction-ease)}
 :is(.px-case,.px-filter-card,.case-next) :is(.px-art,.px-filter-thumb,.case-next-cover){transition:transform 550ms var(--interaction-ease),opacity 250ms var(--interaction-ease)}
-@media(hover:hover) and (pointer:fine){.px-case:hover .px-art,.px-filter-card:hover .px-filter-thumb{transform:scale(1.025)}.case-next:hover .case-next-cover{transform:translateY(-4px)}.mobile-menu-links a:hover{background-color:#202020}.mobile-menu-links a strong{transition:transform 300ms var(--interaction-ease)}.mobile-menu-links a:hover strong{transform:translateX(4px)}}
+@media(hover:hover) and (pointer:fine){.mobile-menu-links a:hover{background-color:#202020}.mobile-menu-links a strong{transition:transform 300ms var(--interaction-ease)}}
 :is(button,a,summary):focus-visible{outline:1px solid currentColor;outline-offset:4px}
 .px-search{transition:border-color 220ms,background-color 220ms}.px-search:focus{background-color:#161616}
 .mobile-site-menu{padding-bottom:112px!important;overscroll-behavior:contain;scrollbar-width:thin}
@@ -42,3 +42,40 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}
 .mobile-site-menu>.hp-dock{z-index:100}
 .mobile-site-menu>.mobile-menu-close{z-index:101;border:0;background:transparent;box-shadow:none}
 .mobile-site-menu>.mobile-menu-close:hover{background:#242424}
+
+/* Shared finishing tokens: page rhythm, type, surfaces and interaction. */
+:root{--portfolio-sans:'IBM Plex Sans',sans-serif;--portfolio-mono:'IBM Plex Mono',monospace;--portfolio-title:32px;--portfolio-text:16px;--portfolio-meta:12px;--portfolio-margin:24px;--portfolio-gap:16px;--portfolio-radius:4px;--portfolio-surface:#171717;--portfolio-muted:#a3a3a3;--portfolio-rule:#303030;--portfolio-hover:200ms;--portfolio-state:250ms}
+:is(.hp-root,.ae,.px-root,.case-page,.mobile-site-menu){font-family:var(--portfolio-sans);font-size:var(--portfolio-text);-webkit-font-smoothing:antialiased}
+:is(.hp-mono,.ae-label,.press-meta,.px-meta,.px-count,.case-meta,.mobile-menu-links small,.mobile-menu-clock small){font-family:var(--portfolio-mono);font-size:var(--portfolio-meta)!important;line-height:1.5;letter-spacing:.01em}
+:is(.hp-feed-title,.press-title,.press-card h3,.ae h1,.ae h2,.px-filter-heading h2){font-size:var(--portfolio-title);font-weight:400;line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
+:is(.press-copy,.ae p,.case-content p){line-height:1.55}.ae-world-art>p{line-height:1.1}
+:is(.hp-feed,.px-root){padding-left:var(--portfolio-margin);padding-right:var(--portfolio-margin)}
+:is(.press-card,.px-filter-card,.px-art,.press-media,.case-hero,.case-pair-art,.case-next-cover){border-radius:var(--portfolio-radius)}
+.press-card{padding:16px!important}.press-grid{gap:var(--portfolio-gap)}.press-meta{margin-bottom:16px}
+:is(.px-case,.px-filter-card,.case-next):hover :is(.px-art,.px-filter-thumb,.case-next-cover){transform:none}
+:is(.px-art,.px-filter-thumb,.case-next-cover){transition:opacity var(--portfolio-hover) ease}
+.px-root:not([data-view=list]) .px-card .px-art{aspect-ratio:3/4;background-position:center;background-size:cover}
+.px-root:not([data-view=list]) .px-title{font:400 16px/1.3 var(--portfolio-sans);letter-spacing:-.01em}
+.px-filter-trigger{padding:12px!important;height:auto;min-height:44px;border-radius:4px;font:400 16px/1.2 var(--portfolio-sans)}
+.px-filter-card{padding:16px!important}.px-filter-label{font:400 16px/1.3 var(--portfolio-sans)}
+.hp-dock{padding:4px;gap:4px;border-radius:4px;background:#171717;box-shadow:none;align-items:center}
+.hp-dock .hp-logo{box-sizing:border-box;font:400 21px/1.1 var(--portfolio-sans);letter-spacing:-1px;height:44px;min-height:44px;padding:8px!important;border-radius:2px}
+.hp-dock .hp-expand-toggle,.mobile-site-menu>.mobile-menu-close{font:400 16px/1.2 var(--portfolio-sans);letter-spacing:0;padding:8px;border-radius:2px}
+.hp-expand-toggle i,.mobile-menu-close span{display:none}
+.hp-expand-links a{font:400 16px/1.2 var(--portfolio-sans);padding:8px}.hp-expand-links a:before{display:none}
+.mobile-site-menu{background:rgba(8,8,8,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:24px!important;padding-bottom:112px!important}
+.mobile-site-menu .mobile-menu-header .mobile-menu-brand{display:none!important}
+.mobile-menu-header{min-height:44px!important;margin-bottom:24px!important}
+.mobile-menu-links{gap:16px!important}.mobile-menu-links a,.mobile-menu-clock{padding:24px!important;border-radius:4px;box-shadow:none}
+.mobile-menu-links a:not(.mobile-menu-projects),.mobile-menu-clock{background:#171717}
+.mobile-menu-links a strong{font:400 32px/1.15 var(--portfolio-sans);letter-spacing:-.03em;transform:none!important}
+.mobile-menu-links a span{font:400 16px/1.5 var(--portfolio-sans);color:#bdbdbd}
+.mobile-menu-links a small,.mobile-menu-clock small{color:#a3a3a3}
+.mobile-menu-contact span{max-width:100%;overflow-wrap:anywhere}
+.mobile-site-menu>.mobile-menu-close{background:transparent;box-shadow:none;border:0;color:#f2f2f2}
+.mobile-site-menu>.mobile-menu-close:hover{background:#242424}
+.site-language{font:12px var(--portfolio-mono)}
+.site-language a{transition:color var(--portfolio-hover),background-color var(--portfolio-hover)}
+@media(max-width:800px){.mobile-menu-links a,.mobile-menu-clock{padding:16px!important}.mobile-menu-links{gap:12px!important}.mobile-menu-links a strong{font-size:28px}.mobile-menu-links .mobile-menu-projects{min-height:180px!important}.mobile-menu-links a{min-height:144px!important}.mobile-menu-clock{min-height:88px!important}}
+@media(max-width:600px){:root{--portfolio-title:28px;--portfolio-margin:16px;--portfolio-gap:12px}.mobile-site-menu{padding:16px!important;padding-bottom:104px!important}.mobile-menu-header{margin-bottom:16px!important}.mobile-menu-note{margin-top:16px!important}.px-root:not([data-view=list]) .px-title{font-size:16px!important}.press-card h3{font-size:28px!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

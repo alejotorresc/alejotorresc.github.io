@@ -1,3 +1,7 @@
+# Acabado visual compartido — diciembre 2026
+
+La pasada de acabado autorizada conserva el contenido y usa los tokens `--portfolio-*` de `site-polish.css`: IBM Plex Sans para texto e interfaz de 16 px, Mono de 12 px para metadatos, títulos de 32/28 px, margen compartido de 24/16 px y radios de 4 px. El About tiene estudios visuales propios; las portadas de proyectos usan proporción 3:4. La firma permanece únicamente en la barra inferior al abrir el menú. La capa del menú controla el fondo y conserva la geometría de abrir/cerrar. Una sola transición por vista; respetar movimiento reducido. Versionar las referencias a los archivos compartidos modificados para publicar una revisión visual coherente.
+
 # Dirección editorial autorizada — diciembre 2026
 
 El About adopta una narrativa personal basada en el CV: enfoque, práctica y recorrido. El ticker conecta enfoque y práctica. Tono sobrio; sin afirmaciones comerciales inventadas ni CTAs agresivos. IBM Plex Sans y Mono, fondo oscuro y espacio generoso.
