@@ -30,44 +30,52 @@
   });
  },true);
 
- // Prepare before first paint; reveal after DOM enhancements and font readiness.
- // The timeout keeps content available if an asset or event fails.
+ // A shared curtain connects native page loads without exposing DOM setup.
  const style=document.createElement('style');
- style.textContent='html{background:#080808}html.page-entering body{opacity:0}html.page-ready body{transition:opacity 240ms cubic-bezier(.22,.68,0,1)}@media(prefers-reduced-motion:reduce){html.page-entering body{opacity:1}html.page-ready body{transition:none}}';
+ style.textContent="\nhtml{background:#080808}\nhtml.page-transition:before{content:\"\";position:fixed;inset:0;z-index:2147483646;background:#080808;pointer-events:none;transform:translateY(-100%);transition:transform 600ms cubic-bezier(.76,0,.24,1)}\nhtml.page-transition:after{content:\"alejandro.\";position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;font:400 32px/1.1 \"IBM Plex Sans\",sans-serif;letter-spacing:-.03em;color:#f2f2f2;pointer-events:none;opacity:0;transition:opacity 180ms ease}\nhtml.page-entering:before,html.page-leaving:before{transform:translateY(0)}\nhtml.page-entering:after,html.page-leaving:after{opacity:1}\nhtml.page-entering body{opacity:0}\nhtml.page-revealing body{transition:opacity 450ms ease 120ms;opacity:1}\nhtml.page-leaving:before{transition-duration:280ms}\n@media(max-width:600px){html.page-transition:after{font-size:28px}}\n@media(prefers-reduced-motion:reduce){html.page-transition:before,html.page-transition:after{display:none}html.page-entering body,html.page-revealing body{opacity:1;transition:none}}\n";
  document.head.append(style);
- const html=document.documentElement;
- let leaving=false,exitAnimation=null,entered=false;
- if(!reduced.matches)html.classList.add('page-entering');
+ const html=document.documentElement,started=performance.now();
+ let leaving=false,entered=false,departureTimer=0,revealTimer=0;
+ if(!reduced.matches)html.classList.add('page-transition','page-entering');
  function reveal(){
   if(entered)return;
   entered=true;
-  html.classList.add('page-ready');
+  html.classList.add('page-revealing');
   html.classList.remove('page-entering');
-  setTimeout(()=>html.classList.remove('page-ready'),280);
+  revealTimer=setTimeout(()=>html.classList.remove('page-revealing','page-transition'),650);
  }
- const fallback=setTimeout(reveal,1500);
+ // Fail open even if an optional resource never resolves.
+ const fallback=setTimeout(reveal,1800);
  const ready=async()=>{
-  await Promise.race([document.fonts?.ready||Promise.resolve(),new Promise(resolve=>setTimeout(resolve,350))]);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{clearTimeout(fallback);reveal();}));
+  await Promise.race([document.fonts?.ready||Promise.resolve(),new Promise(resolve=>setTimeout(resolve,450))]);
+  const wait=reduced.matches?0:Math.max(0,220-(performance.now()-started));
+  setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{clearTimeout(fallback);reveal();})),wait);
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
 
- // Keep native navigation and modified clicks; only fade local page changes.
  document.addEventListener('click',event=>{
   const link=event.target.closest('a[href]');
   if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target||link.hasAttribute('download')||reduced.matches)return;
   const url=new URL(link.href,location.href);
   if(url.origin!==location.origin||url.pathname===location.pathname||!/^\/(?:es(?:\/|$))?(?:about\/?|proyectos\/?|style-guide\/?)?$/.test(url.pathname))return;
   event.preventDefault();if(leaving)return;leaving=true;
-  let navigated=false;
-  const navigate=()=>{if(navigated)return;navigated=true;location.assign(url.href);};
-  setTimeout(navigate,240);
-  exitAnimation=document.body.animate([{opacity:1},{opacity:0}],{duration:160,easing:'ease-in',fill:'forwards'});
-  exitAnimation.finished.then(navigate,navigate);
+  clearTimeout(revealTimer);
+  html.classList.remove('page-revealing');
+  html.classList.add('page-transition');
+  // Commit the offscreen state before bringing the curtain down.
+  void html.offsetHeight;
+  html.classList.add('page-leaving');
+  departureTimer=setTimeout(()=>location.assign(url.href),300);
  });
  addEventListener('pageshow',event=>{
   leaving=false;
-  if(event.persisted){exitAnimation?.cancel();exitAnimation=null;clearTimeout(fallback);reveal();}
+  if(event.persisted){
+   clearTimeout(departureTimer);clearTimeout(fallback);
+   html.classList.remove('page-leaving','page-entering');
+   entered=false;reveal();
+  }
  });
- reduced.addEventListener('change',()=>{if(reduced.matches){clearTimeout(fallback);reveal();}});
+ reduced.addEventListener('change',()=>{
+  if(reduced.matches){clearTimeout(fallback);reveal();html.classList.remove('page-entering','page-revealing');}
+ });
 })();
