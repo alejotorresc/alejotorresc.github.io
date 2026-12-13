@@ -34,3 +34,6 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}
 .mobile-menu-header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px}.mobile-menu-header .site-language{margin-left:auto}
 .pt-nav-panel>.site-language{border-top:1px solid #303030;margin-top:12px;padding-top:8px}
 @media(min-width:1367px) and (pointer:fine){.hp-expand-nav[data-open=true],.hp-expand-links{width:394px!important}.hp-expand-links>.site-language{margin-left:4px;padding-left:4px;border-left:1px solid #303030}}
+
+/* Keep the signature as prominent as the dock when navigation is open. */
+.mobile-site-menu .mobile-menu-header .mobile-menu-brand{display:block;flex:none;color:#f2f2f2;font:400 21px/1.1 'IBM Plex Sans',sans-serif;letter-spacing:-1px;text-transform:none;opacity:1;visibility:visible}
