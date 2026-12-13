@@ -1,7 +1,7 @@
 ---
-// Preserved source markup; shared CSS, scripts and fonts are served locally.
+import { localize } from '../lib/localize.js';
 import head from '../migration/proyectos-head.html?raw';
 import body from '../migration/proyectos-body.html?raw';
 ---
 <!doctype html>
-<html lang="es"><head><Fragment set:html={head} /></head><body><Fragment set:html={body} /></body></html>
+<html lang="en"><head><Fragment set:html={localize(head)} /><script is:inline>try{if(localStorage.getItem("portfolio-language")==="es"&&performance.getEntriesByType("navigation")[0]?.type!=="back_forward")location.replace("/es"+location.pathname+location.search+location.hash)}catch{}</script><script is:inline type="module" src="/assets/site-language.js"></script><link rel="alternate" hreflang="en" href={Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.url}/><link rel="alternate" hreflang="es" href={new URL("/es"+Astro.url.pathname, Astro.site || Astro.url)}/></head><body><Fragment set:html={localize(body)} /></body></html>
